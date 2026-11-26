@@ -83,7 +83,6 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Scrollbars */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -96,7 +95,6 @@
       border-radius: 99px;
     }
 
-    /* Connection Banner */
     #offline-banner {
       display: none;
       position: fixed;
@@ -116,7 +114,6 @@
       display: block;
     }
 
-    /* App Shell */
     .app-shell {
       display: flex;
       flex-direction: column;
@@ -125,7 +122,6 @@
       margin: 0 auto;
     }
 
-    /* Top Header */
     .topbar {
       position: sticky;
       top: 0;
@@ -304,7 +300,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Desktop Navigation Bar */
     .desktop-nav {
       display: none;
       gap: 6px;
@@ -341,7 +336,6 @@
       border: 1px solid var(--border-strong);
     }
 
-    /* Live Winners Ticker */
     .winners-strip {
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border-subtle);
@@ -402,7 +396,6 @@
       color: var(--accent-cyan);
     }
 
-    /* Main Content Container */
     .main-container {
       flex: 1;
       padding: 16px 16px calc(var(--nav-height) + var(--safe-bottom) + 24px);
@@ -428,7 +421,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Cards & Grids */
     .home-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -477,7 +469,6 @@
       color: var(--text-secondary);
     }
 
-    /* Game Selector Cards */
     .games-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -540,7 +531,6 @@
       margin-top: 4px;
     }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -592,7 +582,6 @@
       background: rgba(255, 255, 255, 0.05);
     }
 
-    /* Inputs */
     .input {
       width: 100%;
       background: var(--bg-input);
@@ -607,7 +596,6 @@
       border-color: var(--accent-cyan);
     }
 
-    /* Group Chat */
     .chat-box {
       display: flex;
       flex-direction: column;
@@ -696,7 +684,6 @@
       gap: 8px;
     }
 
-    /* Player Lists */
     .player-list {
       display: flex;
       flex-direction: column;
@@ -741,7 +728,6 @@
       gap: 5px;
     }
 
-    /* Bingo Board */
     .bingo-arena {
       display: grid;
       grid-template-columns: 1fr;
@@ -773,7 +759,6 @@
       display: grid;
       place-items: center;
       color: var(--text-primary);
-      position: relative;
     }
 
     .bingo-cell:hover:not(:disabled):not(.marked) {
@@ -785,12 +770,6 @@
       background: var(--accent-pink);
       border-color: var(--accent-pink);
       color: #fff;
-    }
-
-    .bingo-cell.line-win {
-      background: var(--accent-cyan);
-      border-color: var(--accent-cyan);
-      color: #09090C;
     }
 
     .called-numbers-wrap {
@@ -818,7 +797,6 @@
       color: var(--accent-cyan);
     }
 
-    /* Roast Battle */
     .roast-stage {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -908,7 +886,6 @@
       background: var(--accent-cyan-dim);
     }
 
-    /* Higher or Lower */
     .hl-arena {
       max-width: 560px;
       margin: 0 auto;
@@ -932,7 +909,6 @@
       border: 1px solid var(--border-subtle);
     }
 
-    /* Leaderboard Table */
     .table-wrap {
       overflow-x: auto;
     }
@@ -958,7 +934,6 @@
       white-space: nowrap;
     }
 
-    /* Bottom Mobile Navigation */
     .mobile-nav {
       position: fixed;
       bottom: 0;
@@ -990,7 +965,6 @@
       color: var(--accent-cyan);
     }
 
-    /* Modals & Drawers */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1019,7 +993,6 @@
       overflow-y: auto;
     }
 
-    /* Toast Stack */
     .toast-container {
       position: fixed;
       top: calc(var(--header-height) + 12px);
@@ -1048,7 +1021,6 @@
     .toast.error { border-left-color: var(--accent-pink); }
     .toast.success { border-left-color: var(--status-online); }
 
-    /* States */
     .empty-state {
       text-align: center;
       padding: 28px 16px;
@@ -1137,7 +1109,6 @@
       <section id="view-home" class="view-section active">
         <div class="home-grid">
           <div class="stack">
-            <!-- Game Selection Cards -->
             <div class="games-grid">
               <button class="game-card" data-jump="bingo">
                 <div>
@@ -1172,7 +1143,7 @@
               <div class="card-header">
                 <div>
                   <h2 class="card-title">Group Chat</h2>
-                  <p class="card-subtitle">Private squad channel • Real-time</p>
+                  <p class="card-subtitle">Private squad channel • Live Realtime DB</p>
                 </div>
                 <span class="pill-status" id="chat-rate-indicator">Ready</span>
               </div>
@@ -1199,7 +1170,6 @@
             </div>
           </div>
 
-          <!-- Right Column: Online Players & Leaderboard Preview -->
           <div class="stack">
             <div class="card">
               <div class="card-header">
@@ -1217,7 +1187,7 @@
               <div class="card-header">
                 <div>
                   <h2 class="card-title">Top Contenders</h2>
-                  <p class="card-subtitle">Verified server-side rankings</p>
+                  <p class="card-subtitle">Live squad standings</p>
                 </div>
                 <button class="btn btn-ghost btn-sm" data-jump="leaderboard">Full Board</button>
               </div>
@@ -1318,12 +1288,11 @@
       <!-- ROAST BATTLE VIEW -->
       <section id="view-roast" class="view-section">
         <div class="stack">
-          <!-- Waiting Room -->
           <div id="roast-waiting-card" class="card">
             <div class="card-header">
               <div>
                 <h2 class="card-title">Roast Battle — Waiting Room</h2>
-                <p class="card-subtitle">Minimum 3 online squad members required. When all active players are Ready, 2 contestants are randomly drafted.</p>
+                <p class="card-subtitle">At least 3 ready players required. Once ready, 2 contestants are randomly drafted.</p>
               </div>
               <button class="btn btn-primary" id="btn-roast-ready">Click Ready</button>
             </div>
@@ -1332,7 +1301,6 @@
             </div>
           </div>
 
-          <!-- Active Battle / Voting Stage -->
           <div id="roast-stage-card" class="card" style="display:none;">
             <div class="card-header">
               <div>
@@ -1357,16 +1325,13 @@
               </div>
             </div>
 
-            <!-- Roast Feed -->
             <div class="roast-feed" id="roast-messages-feed"></div>
 
-            <!-- Contestant Composer -->
             <form id="roast-composer-form" class="chat-composer" style="margin-top:12px;display:none;">
               <input type="text" id="roast-input" class="input" placeholder="Drop your roast line (max 240 chars)..." maxlength="240" autocomplete="off" />
               <button type="submit" class="btn btn-primary">Send Roast</button>
             </form>
 
-            <!-- Spectator Comments -->
             <div style="margin-top:18px;border-top:1px solid var(--border-subtle);padding-top:14px;">
               <h3 class="card-title" style="font-size:13.5px;margin-bottom:8px;">Crowd Commentary</h3>
               <div id="roast-comments-list" class="player-list" style="max-height:160px;overflow-y:auto;margin-bottom:10px;"></div>
@@ -1389,7 +1354,7 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">Higher or Lower — 1v1 Lobby</h2>
-              <p class="card-subtitle">Both players lock a secret number (1–100) stored securely on the server.</p>
+              <p class="card-subtitle">Both players lock a secret number (1–100) and take turns guessing.</p>
             </div>
           </div>
           <div class="player-list" id="hl-lobby-players">
@@ -1407,9 +1372,8 @@
               <button class="btn btn-secondary btn-sm" id="btn-hl-leave">Leave</button>
             </div>
 
-            <!-- Secret Setup Phase -->
             <div id="hl-setup-box">
-              <p class="card-subtitle" style="margin-bottom:12px;">Choose your secret number between <strong>1 and 100</strong>. Your opponent cannot read it.</p>
+              <p class="card-subtitle" style="margin-bottom:12px;">Choose your secret number between <strong>1 and 100</strong>.</p>
               <form id="hl-secret-form" class="chat-composer">
                 <input type="number" id="hl-secret-input" class="input mono" min="1" max="100" placeholder="1 - 100" required />
                 <button type="submit" class="btn btn-cyan" id="hl-lock-btn">Lock Secret</button>
@@ -1417,7 +1381,6 @@
               <p id="hl-lock-status" class="card-subtitle" style="margin-top:10px;"></p>
             </div>
 
-            <!-- Active Guessing Phase -->
             <div id="hl-play-box" style="display:none;">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
                 <span class="pill-status" id="hl-turn-indicator">Turn</span>
@@ -1432,7 +1395,6 @@
               <div class="guess-history" id="hl-guess-history"></div>
             </div>
 
-            <!-- Game Over -->
             <div id="hl-gameover-box" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--border-subtle);">
               <h3 class="card-title" id="hl-winner-heading">Winner!</h3>
               <p class="card-subtitle" id="hl-revealed-secrets" style="margin:6px 0 12px;"></p>
@@ -1452,7 +1414,7 @@
             <div class="card-header">
               <div>
                 <h2 class="card-title">Squad Leaderboard</h2>
-                <p class="card-subtitle">Real-time standings • Server-validated wins only</p>
+                <p class="card-subtitle">Real-time standings across the friend group</p>
               </div>
             </div>
             <div class="table-wrap">
@@ -1559,7 +1521,7 @@
     </div>
   </div>
 
-  <!-- Firebase ES Module Implementation -->
+  <!-- Firebase Realtime Database + Auth Implementation (No Cloud Functions Required) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
@@ -1568,35 +1530,18 @@
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
     import {
-      getFirestore,
-      collection,
-      doc,
-      getDoc,
-      setDoc,
-      updateDoc,
-      addDoc,
-      query,
-      where,
-      orderBy,
-      limit,
-      onSnapshot,
-      serverTimestamp,
-      Timestamp
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-    import {
       getDatabase,
       ref,
+      get,
       set,
+      update,
+      push,
       onValue,
       onDisconnect,
-      serverTimestamp as rtdbTimestamp
+      runTransaction,
+      serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
-    import {
-      getFunctions,
-      httpsCallable
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-functions.js";
 
-    // Provided Firebase Configuration
     const firebaseConfig = {
       apiKey: "AIzaSyCayGcfnpCAGNDph3YTyEA9_KDdD2C5Fg0",
       authDomain: "my-tiktok-cbd6f.firebaseapp.com",
@@ -1609,26 +1554,8 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
-    const db = getFirestore(app);
     const rtdb = getDatabase(app);
-    const functions = getFunctions(app);
 
-    // Cloud Function Callables (Trusted Backend)
-    const fnCreateInvitation = httpsCallable(functions, "createInvitation");
-    const fnRespondInvitation = httpsCallable(functions, "respondInvitation");
-    const fnBingoCallNumber = httpsCallable(functions, "bingoCallNumber");
-    const fnBingoRequestRematch = httpsCallable(functions, "bingoRequestRematch");
-    const fnRoastToggleReady = httpsCallable(functions, "roastToggleReady");
-    const fnRoastSendMessage = httpsCallable(functions, "roastSendMessage");
-    const fnRoastToggleReaction = httpsCallable(functions, "roastToggleReaction");
-    const fnRoastCastVote = httpsCallable(functions, "roastCastVote");
-    const fnRoastAdvanceState = httpsCallable(functions, "roastAdvanceState");
-    const fnHlSubmitSecret = httpsCallable(functions, "hlSubmitSecret");
-    const fnHlSubmitGuess = httpsCallable(functions, "hlSubmitGuess");
-    const fnHlRequestRematch = httpsCallable(functions, "hlRequestRematch");
-    const fnReportMessage = httpsCallable(functions, "reportMessage");
-
-    // Application State
     const state = {
       user: null,
       profile: null,
@@ -1639,10 +1566,10 @@
       activeHlRoomId: null,
       lastChatSentAt: 0,
       roastTimerInterval: null,
+      currentRoastRoom: null,
       unsubs: {
         global: [],
         bingoRoom: null,
-        bingoPrivate: null,
         hlRoom: null,
         roastRoom: null,
         roastMessages: null,
@@ -1650,7 +1577,6 @@
       }
     };
 
-    // DOM Helper
     const $ = (id) => document.getElementById(id);
 
     function escapeHTML(str = "") {
@@ -1672,13 +1598,14 @@
       setTimeout(() => {
         el.style.opacity = "0";
         setTimeout(() => el.remove(), 220);
-      }, 3800);
+      }, 3600);
     }
 
     function formatTime(ts) {
       if (!ts) return "Just now";
-      const date = ts.toDate ? ts.toDate() : new Date(ts);
-      return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const d = new Date(ts);
+      if (Number.isNaN(d.getTime())) return "Just now";
+      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
 
     function getPlayerStatus(uid) {
@@ -1690,14 +1617,45 @@
       return "online";
     }
 
-    // Offline / Online Browser Listeners
+    function generateShuffledBoard() {
+      const nums = Array.from({ length: 25 }, (_, i) => i + 1);
+      for (let i = nums.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [nums[i], nums[j]] = [nums[j], nums[i]];
+      }
+      return nums;
+    }
+
+    function countBingoLines(grid, calledSet) {
+      if (!Array.isArray(grid) || grid.length !== 25) return 0;
+      let lines = 0;
+      for (let i = 0; i < 5; i++) {
+        let rowOk = true;
+        let colOk = true;
+        for (let j = 0; j < 5; j++) {
+          if (!calledSet.has(grid[i * 5 + j])) rowOk = false;
+          if (!calledSet.has(grid[j * 5 + i])) colOk = false;
+        }
+        if (rowOk) lines++;
+        if (colOk) lines++;
+      }
+      let d1 = true;
+      let d2 = true;
+      for (let i = 0; i < 5; i++) {
+        if (!calledSet.has(grid[i * 5 + i])) d1 = false;
+        if (!calledSet.has(grid[i * 5 + (4 - i)])) d2 = false;
+      }
+      if (d1) lines++;
+      if (d2) lines++;
+      return lines;
+    }
+
     window.addEventListener("offline", () => document.body.classList.add("is-offline"));
     window.addEventListener("online", () => {
       document.body.classList.remove("is-offline");
       showToast("Back online", "success");
     });
 
-    // Navigation & Listener Cleanup
     function switchView(viewName) {
       state.activeView = viewName;
       document.querySelectorAll(".view-section").forEach((el) => el.classList.remove("active"));
@@ -1708,7 +1666,6 @@
         btn.classList.toggle("active", btn.dataset.view === viewName);
       });
 
-      // Clean up view-specific listeners when leaving their views
       if (viewName !== "roast") {
         cleanupRoastListeners();
       } else {
@@ -1729,7 +1686,7 @@
 
     $("nav-brand-home").addEventListener("click", () => switchView("home"));
 
-    // Authentication & Profile Bootstrap
+    // Auth & Profile in RTDB
     onAuthStateChanged(auth, async (user) => {
       if (!user) {
         try {
@@ -1741,11 +1698,9 @@
       }
 
       state.user = user;
-      const memberRef = doc(db, "groupMembers", user.uid);
-      const snap = await getDoc(memberRef);
-
+      const snap = await get(ref(rtdb, `groupMembers/${user.uid}`));
       if (snap.exists()) {
-        state.profile = snap.data();
+        state.profile = snap.val();
         applyProfileUI();
         startSession();
       } else {
@@ -1786,24 +1741,25 @@
         const avatarLetter = rawName[0].toUpperCase();
         const isNew = !state.profile;
 
-        const profilePayload = {
+        const payload = {
           uid,
           displayName: rawName,
           avatarLetter,
           status: state.profile?.status || "available",
           currentActivity: state.profile?.currentActivity || "In Lobby",
-          updatedAt: serverTimestamp()
+          activeBingoRoomId: state.profile?.activeBingoRoomId || null,
+          activeHlRoomId: state.profile?.activeHlRoomId || null,
+          updatedAt: Date.now()
         };
 
-        if (isNew) {
-          profilePayload.createdAt = serverTimestamp();
-        }
-
-        await setDoc(doc(db, "users", uid), profilePayload, { merge: true });
-        await setDoc(doc(db, "groupMembers", uid), profilePayload, { merge: true });
+        await update(ref(rtdb, `groupMembers/${uid}`), payload);
+        await update(ref(rtdb, `leaderboard/${uid}`), {
+          uid,
+          displayName: rawName
+        });
 
         localStorage.setItem("fa_displayName", rawName);
-        state.profile = { ...state.profile, ...profilePayload };
+        state.profile = { ...state.profile, ...payload };
         applyProfileUI();
         $("modal-profile").classList.remove("open");
         showToast(isNew ? "Profile created!" : "Display name updated", "success");
@@ -1822,7 +1778,6 @@
       $("header-avatar").textContent = state.profile.avatarLetter;
     }
 
-    // Realtime Database Presence
     function initPresence() {
       const uid = state.user.uid;
       const myStatusRef = ref(rtdb, `presence/${uid}`);
@@ -1831,12 +1786,12 @@
       onValue(connectedRef, (snap) => {
         if (snap.val() === false) return;
         onDisconnect(myStatusRef)
-          .set({ state: "offline", lastChanged: rtdbTimestamp() })
+          .set({ state: "offline", lastChanged: serverTimestamp() })
           .then(() => {
             set(myStatusRef, {
               state: "online",
               displayName: state.profile.displayName,
-              lastChanged: rtdbTimestamp()
+              lastChanged: serverTimestamp()
             });
           });
       });
@@ -1847,90 +1802,120 @@
       });
     }
 
-    // Start Core Real-Time Listeners
     function startSession() {
-      // Prevent duplicate listeners
-      state.unsubs.global.forEach((u) => u());
+      state.unsubs.global.forEach((fn) => fn());
       state.unsubs.global = [];
 
       initPresence();
 
       // 1. Group Members
-      state.unsubs.global.push(
-        onSnapshot(collection(db, "groupMembers"), (snap) => {
-          state.members = {};
-          snap.forEach((d) => {
-            state.members[d.id] = d.data();
-          });
-          renderSquadLists();
+      const membersRef = ref(rtdb, "groupMembers");
+      const unsubMembers = onValue(membersRef, (snap) => {
+        state.members = snap.val() || {};
+        renderSquadLists();
 
-          // Auto-resume active match if player is currently in one
-          const me = state.members[state.user.uid];
-          if (me?.activeBingoRoomId && !state.activeBingoRoomId) {
-            enterBingoRoom(me.activeBingoRoomId);
-          }
-          if (me?.activeHlRoomId && !state.activeHlRoomId) {
-            enterHlRoom(me.activeHlRoomId);
-          }
-        })
-      );
+        const me = state.members[state.user.uid];
+        if (me?.activeBingoRoomId && !state.activeBingoRoomId) {
+          enterBingoRoom(me.activeBingoRoomId);
+        }
+        if (me?.activeHlRoomId && !state.activeHlRoomId) {
+          enterHlRoom(me.activeHlRoomId);
+        }
+      });
+      state.unsubs.global.push(() => unsubMembers());
 
-      // 2. Live Winners / Game History
-      const historyQuery = query(
-        collection(db, "gameHistory"),
-        orderBy("completedAt", "desc"),
-        limit(15)
-      );
-      state.unsubs.global.push(
-        onSnapshot(historyQuery, (snap) => {
-          const matches = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          renderLiveWinners(matches);
-          renderHistoryLists(matches);
-        })
-      );
+      // 2. Game History / Live Winners
+      const historyRef = ref(rtdb, "gameHistory");
+      const unsubHistory = onValue(historyRef, (snap) => {
+        const raw = snap.val() || {};
+        const matches = Object.entries(raw)
+          .map(([id, val]) => ({ id, ...val }))
+          .sort((a, b) => (b.completedAt || 0) - (a.completedAt || 0));
+        renderLiveWinners(matches);
+        renderHistoryLists(matches);
+      });
+      state.unsubs.global.push(() => unsubHistory());
 
-      // 3. Group Chat Messages
-      const chatQuery = query(
-        collection(db, "groupMessages"),
-        orderBy("createdAt", "desc"),
-        limit(60)
-      );
-      state.unsubs.global.push(
-        onSnapshot(chatQuery, (snap) => {
-          const msgs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).reverse();
-          renderGroupChat(msgs);
-        })
-      );
+      // 3. Group Chat
+      const chatRef = ref(rtdb, "groupMessages");
+      const unsubChat = onValue(chatRef, (snap) => {
+        const raw = snap.val() || {};
+        const msgs = Object.entries(raw)
+          .map(([id, val]) => ({ id, ...val }))
+          .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0))
+          .slice(-60);
+        renderGroupChat(msgs);
+      });
+      state.unsubs.global.push(() => unsubChat());
 
       // 4. Leaderboard
-      const lbQuery = query(
-        collection(db, "leaderboard"),
-        orderBy("totalWins", "desc"),
-        limit(30)
-      );
-      state.unsubs.global.push(
-        onSnapshot(lbQuery, (snap) => {
-          const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          renderLeaderboard(rows);
-        })
-      );
+      const lbRef = ref(rtdb, "leaderboard");
+      const unsubLb = onValue(lbRef, (snap) => {
+        const raw = snap.val() || {};
+        const rows = Object.entries(raw)
+          .map(([id, val]) => ({ id, ...val }))
+          .sort((a, b) => (b.totalWins || 0) - (a.totalWins || 0));
+        renderLeaderboard(rows);
+      });
+      state.unsubs.global.push(() => unsubLb());
 
-      // 5. Personal Notifications & Invitations
-      const notifQuery = query(
-        collection(db, "notifications"),
-        where("toUid", "==", state.user.uid),
-        orderBy("createdAt", "desc"),
-        limit(25)
-      );
-      state.unsubs.global.push(
-        onSnapshot(notifQuery, (snap) => {
-          const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          renderNotifications(items);
-        })
-      );
+      // 5. Personal Notifications
+      const notifRef = ref(rtdb, `notifications/${state.user.uid}`);
+      const unsubNotif = onValue(notifRef, (snap) => {
+        const raw = snap.val() || {};
+        const items = Object.entries(raw)
+          .map(([id, val]) => ({ id, ...val }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        renderNotifications(items);
+      });
+      state.unsubs.global.push(() => unsubNotif());
     }
 
-    // Render Online Squad & Lobby Lists
+    async function recordWinAndHistory({ gameType, gameTitle, playerUids, winnerUid, summary }) {
+      const playerNames = playerUids.map((u) => state.members[u]?.displayName || "Player");
+      const winnerName = winnerUid ? state.members[winnerUid]?.displayName || "Player" : "Tie";
+
+      await push(ref(rtdb, "gameHistory"), {
+        gameType,
+        gameTitle,
+        playerUids,
+        playerNames,
+        winnerUid: winnerUid || null,
+        winnerName,
+        summary,
+        completedAt: Date.now()
+      });
+
+      const winField =
+        gameType === "bingo"
+          ? "bingoWins"
+          : gameType === "roast"
+          ? "roastWins"
+          : "higherLowerWins";
+
+      for (const uid of playerUids) {
+        const isWinner = uid === winnerUid;
+        await runTransaction(ref(rtdb, `leaderboard/${uid}`), (cur) => {
+          const base = cur || {
+            uid,
+            displayName: state.members[uid]?.displayName || "Player",
+            totalWins: 0,
+            bingoWins: 0,
+            roastWins: 0,
+            higherLowerWins: 0,
+            gamesPlayed: 0
+          };
+          base.displayName = state.members[uid]?.displayName || base.displayName;
+          base.gamesPlayed = (base.gamesPlayed || 0) + 1;
+          if (isWinner) {
+            base.totalWins = (base.totalWins || 0) + 1;
+            base[winField] = (base[winField] || 0) + 1;
+          }
+          return base;
+        });
+      }
+    }
+
     function renderSquadLists() {
       const allUids = Object.keys(state.members);
       let onlineCount = 0;
@@ -1988,16 +1973,43 @@
       renderHlLobby();
     }
 
-    // Global Delegation for Invite Buttons
     document.addEventListener("click", async (e) => {
       const inviteBtn = e.target.closest("[data-invite-uid]");
       if (inviteBtn) {
         const toUid = inviteBtn.dataset.inviteUid;
         const gameType = inviteBtn.dataset.game;
-        const bingoLines = Number($("bingo-mode-select")?.value || 1);
+        const bingoTargetLines = Number($("bingo-mode-select")?.value || 1);
         inviteBtn.disabled = true;
+
         try {
-          await fnCreateInvitation({ toUid, gameType, bingoTargetLines: bingoLines });
+          const fromUid = state.user.uid;
+          const fromName = state.profile.displayName;
+          const label = gameType === "bingo" ? `Bingo (${bingoTargetLines} line)` : "Higher or Lower";
+          const invRef = push(ref(rtdb, "invitations"));
+
+          await set(invRef, {
+            fromUid,
+            fromName,
+            toUid,
+            gameType,
+            bingoTargetLines: bingoTargetLines === 5 ? 5 : 1,
+            status: "pending",
+            createdAt: Date.now()
+          });
+
+          await push(ref(rtdb, `notifications/${toUid}`), {
+            type: "invitation",
+            title: `${label} Challenge`,
+            body: `${fromName} challenged you to ${label}!`,
+            invitationId: invRef.key,
+            fromUid,
+            gameType,
+            bingoTargetLines: bingoTargetLines === 5 ? 5 : 1,
+            status: "pending",
+            read: false,
+            createdAt: Date.now()
+          });
+
           showToast(`Invitation sent to ${state.members[toUid]?.displayName || "player"}!`, "success");
         } catch (err) {
           showToast(err.message || "Could not send invite.", "error");
@@ -2007,7 +2019,6 @@
       }
     });
 
-    // Live Winners & History
     function renderLiveWinners(matches) {
       const track = $("live-winners-track");
       if (!matches.length) {
@@ -2068,7 +2079,6 @@
 
     $("btn-close-detail").addEventListener("click", () => $("modal-match-detail").classList.remove("open"));
 
-    // Group Chat
     function renderGroupChat(messages) {
       const box = $("chat-messages");
       if (!messages.length) {
@@ -2101,13 +2111,13 @@
 
       box.querySelectorAll("[data-report-msg]").forEach((btn) => {
         btn.onclick = async () => {
-          if (!confirm("Report this message to group moderators?")) return;
-          try {
-            await fnReportMessage({ messageId: btn.dataset.reportMsg, collectionName: "groupMessages" });
-            showToast("Message reported.", "success");
-          } catch (err) {
-            showToast(err.message, "error");
-          }
+          if (!confirm("Report this message?")) return;
+          await push(ref(rtdb, "moderationReports"), {
+            reportedBy: state.user.uid,
+            messageId: btn.dataset.reportMsg,
+            createdAt: Date.now()
+          });
+          showToast("Message reported.", "success");
         };
       });
     }
@@ -2131,23 +2141,21 @@
         showToast("Slow down — 1 message per second.", "error");
         return;
       }
-
       state.lastChatSentAt = now;
       input.value = "";
 
       try {
-        await addDoc(collection(db, "groupMessages"), {
+        await push(ref(rtdb, "groupMessages"), {
           uid: state.user.uid,
           displayName: state.profile.displayName,
           text,
-          createdAt: serverTimestamp()
+          createdAt: Date.now()
         });
       } catch (err) {
         showToast("Failed to send message: " + err.message, "error");
       }
     });
 
-    // Leaderboard
     function renderLeaderboard(rows) {
       const tbody = $("leaderboard-tbody");
       const preview = $("home-leaderboard-preview");
@@ -2196,7 +2204,6 @@
         .join("");
     }
 
-    // Notifications & Invitations
     function renderNotifications(items) {
       const unread = items.filter((n) => !n.read && n.status !== "resolved").length;
       const badge = $("notif-badge");
@@ -2222,8 +2229,8 @@
               ${
                 isInvite
                   ? `<div style="display:flex;gap:8px;">
-                      <button class="btn btn-cyan btn-sm" data-invite-resp="accept" data-inv-id="${n.invitationId}" data-notif-id="${n.id}">Accept</button>
-                      <button class="btn btn-secondary btn-sm" data-invite-resp="decline" data-inv-id="${n.invitationId}" data-notif-id="${n.id}">Decline</button>
+                      <button class="btn btn-cyan btn-sm" data-invite-resp="accept" data-inv-id="${n.invitationId}" data-notif-id="${n.id}" data-from-uid="${n.fromUid}" data-game-type="${n.gameType}" data-lines="${n.bingoTargetLines || 1}">Accept</button>
+                      <button class="btn btn-secondary btn-sm" data-invite-resp="decline" data-inv-id="${n.invitationId}" data-notif-id="${n.id}" data-from-uid="${n.fromUid}">Decline</button>
                      </div>`
                   : ""
               }
@@ -2235,21 +2242,88 @@
       list.querySelectorAll("[data-invite-resp]").forEach((btn) => {
         btn.onclick = async () => {
           btn.disabled = true;
+          const action = btn.dataset.inviteResp;
+          const invId = btn.dataset.invId;
+          const notifId = btn.dataset.notifId;
+          const fromUid = btn.dataset.fromUid;
+          const gameType = btn.dataset.gameType;
+          const lines = Number(btn.dataset.lines || 1);
+          const myUid = state.user.uid;
+
           try {
-            const res = await fnRespondInvitation({
-              invitationId: btn.dataset.invId,
-              notificationId: btn.dataset.notifId,
-              action: btn.dataset.inviteResp
+            await update(ref(rtdb, `notifications/${myUid}/${notifId}`), {
+              status: "resolved",
+              read: true
             });
+            await update(ref(rtdb, `invitations/${invId}`), {
+              status: action === "accept" ? "accepted" : "declined"
+            });
+
+            if (action === "decline") {
+              await push(ref(rtdb, `notifications/${fromUid}`), {
+                type: "info",
+                title: "Challenge Declined",
+                body: `${state.profile.displayName} declined your invite.`,
+                read: false,
+                createdAt: Date.now()
+              });
+              showToast("Invitation declined", "info");
+              return;
+            }
+
             $("modal-notifications").classList.remove("open");
-            if (res.data?.roomId) {
-              if (res.data.gameType === "bingo") {
-                switchView("bingo");
-                enterBingoRoom(res.data.roomId);
-              } else if (res.data.gameType === "higherlower") {
-                switchView("higherlower");
-                enterHlRoom(res.data.roomId);
+            const players = [fromUid, myUid];
+
+            if (gameType === "bingo") {
+              const roomRef = push(ref(rtdb, "bingoRooms"));
+              await set(roomRef, {
+                players,
+                status: "active",
+                turnUid: fromUid,
+                targetLines: lines,
+                calledNumbers: [],
+                linesCompleted: { [fromUid]: 0, [myUid]: 0 },
+                boards: {
+                  [fromUid]: generateShuffledBoard(),
+                  [myUid]: generateShuffledBoard()
+                },
+                winnerUid: null,
+                createdAt: Date.now()
+              });
+
+              for (const pUid of players) {
+                await update(ref(rtdb, `groupMembers/${pUid}`), {
+                  status: "in-match",
+                  currentActivity: "Playing Bingo 1v1",
+                  activeBingoRoomId: roomRef.key
+                });
               }
+
+              switchView("bingo");
+              enterBingoRoom(roomRef.key);
+            } else {
+              const roomRef = push(ref(rtdb, "higherLowerRooms"));
+              await set(roomRef, {
+                players,
+                status: "setup",
+                turnUid: fromUid,
+                secretsLocked: { [fromUid]: false, [myUid]: false },
+                secrets: {},
+                guesses: [],
+                winnerUid: null,
+                createdAt: Date.now()
+              });
+
+              for (const pUid of players) {
+                await update(ref(rtdb, `groupMembers/${pUid}`), {
+                  status: "in-match",
+                  currentActivity: "Playing Higher or Lower",
+                  activeHlRoomId: roomRef.key
+                });
+              }
+
+              switchView("higherlower");
+              enterHlRoom(roomRef.key);
             }
           } catch (err) {
             showToast(err.message || "Action failed", "error");
@@ -2261,9 +2335,7 @@
     $("btn-notifications").addEventListener("click", () => $("modal-notifications").classList.add("open"));
     $("btn-close-notifs").addEventListener("click", () => $("modal-notifications").classList.remove("open"));
 
-    // =========================================================
-    // GAME 1: BINGO 1 VS 1 MULTIPLAYER
-    // =========================================================
+    // BINGO 1V1
     function renderBingoLobby() {
       const container = $("bingo-lobby-players");
       const others = Object.entries(state.members)
@@ -2297,21 +2369,25 @@
 
     function enterBingoRoom(roomId) {
       if (state.unsubs.bingoRoom) state.unsubs.bingoRoom();
-      if (state.unsubs.bingoPrivate) state.unsubs.bingoPrivate();
-
       state.activeBingoRoomId = roomId;
       $("bingo-lobby-container").style.display = "none";
       $("bingo-match-container").style.display = "block";
 
-      let roomData = null;
-      let myBoard = [];
+      const roomRef = ref(rtdb, `bingoRooms/${roomId}`);
+      const unsub = onValue(roomRef, (snap) => {
+        if (!snap.exists()) return;
+        const roomData = snap.val();
+        if (roomData.rematchRoomId && roomData.rematchRoomId !== roomId) {
+          enterBingoRoom(roomData.rematchRoomId);
+          return;
+        }
 
-      const renderBoard = () => {
-        if (!roomData || !myBoard.length) return;
         const myUid = state.user.uid;
         const oppUid = roomData.players.find((u) => u !== myUid);
+        const myBoard = roomData.boards?.[myUid] || [];
         const targetLines = roomData.targetLines || 1;
-        const calledSet = new Set(roomData.calledNumbers || []);
+        const calledNumbers = roomData.calledNumbers || [];
+        const calledSet = new Set(calledNumbers);
         const isMyTurn = roomData.status === "active" && roomData.turnUid === myUid;
 
         $("bingo-match-mode-badge").textContent = `${targetLines} LINE${targetLines > 1 ? "S" : ""} TO WIN`;
@@ -2343,20 +2419,61 @@
 
         gridEl.querySelectorAll("[data-bingo-num]").forEach((btn) => {
           btn.onclick = async () => {
-            const num = Number(btn.dataset.bingoNum);
-            btn.disabled = true;
-            try {
-              await fnBingoCallNumber({ roomId, number: num });
-            } catch (err) {
-              showToast(err.message || "Invalid move", "error");
+            const number = Number(btn.dataset.bingoNum);
+            let justWon = false;
+
+            await runTransaction(roomRef, (cur) => {
+              if (!cur || cur.status !== "active" || cur.turnUid !== myUid) return cur;
+              const prevCalled = cur.calledNumbers || [];
+              if (prevCalled.includes(number)) return cur;
+
+              const nextCalled = [...prevCalled, number];
+              const nextSet = new Set(nextCalled);
+              const b0 = cur.boards?.[cur.players[0]] || [];
+              const b1 = cur.boards?.[cur.players[1]] || [];
+              const l0 = countBingoLines(b0, nextSet);
+              const l1 = countBingoLines(b1, nextSet);
+              const tgt = cur.targetLines || 1;
+
+              let winnerUid = null;
+              if (l0 >= tgt && l0 >= l1) winnerUid = cur.players[0];
+              else if (l1 >= tgt) winnerUid = cur.players[1];
+
+              cur.calledNumbers = nextCalled;
+              cur.linesCompleted = { [cur.players[0]]: l0, [cur.players[1]]: l1 };
+              cur.turnUid = cur.players.find((p) => p !== myUid);
+
+              if (winnerUid) {
+                cur.status = "completed";
+                cur.winnerUid = winnerUid;
+                justWon = true;
+              }
+              return cur;
+            });
+
+            if (justWon) {
+              const latest = (await get(roomRef)).val();
+              await recordWinAndHistory({
+                gameType: "bingo",
+                gameTitle: `Bingo 1v1 (${latest.targetLines} Line${latest.targetLines > 1 ? "s" : ""})`,
+                playerUids: latest.players,
+                winnerUid: latest.winnerUid,
+                summary: `Won in ${(latest.calledNumbers || []).length} calls`
+              });
+              for (const pUid of latest.players) {
+                await update(ref(rtdb, `groupMembers/${pUid}`), {
+                  status: "available",
+                  currentActivity: "In Lobby",
+                  activeBingoRoomId: null
+                });
+              }
             }
           };
         });
 
-        const called = roomData.calledNumbers || [];
-        $("bingo-called-count").textContent = called.length;
-        $("bingo-called-list").innerHTML = called
-          .map((n, i) => `<span class="called-pill ${i === called.length - 1 ? "latest" : ""}">${n}</span>`)
+        $("bingo-called-count").textContent = calledNumbers.length;
+        $("bingo-called-list").innerHTML = calledNumbers
+          .map((n, i) => `<span class="called-pill ${i === calledNumbers.length - 1 ? "latest" : ""}">${n}</span>`)
           .join("");
 
         if (roomData.status === "completed") {
@@ -2368,42 +2485,50 @@
         } else {
           $("bingo-gameover-card").style.display = "none";
         }
-      };
-
-      state.unsubs.bingoRoom = onSnapshot(doc(db, "bingoRooms", roomId), (snap) => {
-        if (!snap.exists()) return;
-        roomData = snap.data();
-        if (roomData.rematchRoomId && roomData.rematchRoomId !== roomId) {
-          enterBingoRoom(roomData.rematchRoomId);
-          return;
-        }
-        renderBoard();
       });
 
-      state.unsubs.bingoPrivate = onSnapshot(
-        doc(db, "bingoRooms", roomId, "privateBoards", state.user.uid),
-        (snap) => {
-          if (snap.exists()) {
-            myBoard = snap.data().grid || [];
-            renderBoard();
-          }
-        }
-      );
+      state.unsubs.bingoRoom = () => unsub();
     }
 
     $("btn-bingo-rematch").addEventListener("click", async () => {
       if (!state.activeBingoRoomId) return;
-      try {
-        await fnBingoRequestRematch({ roomId: state.activeBingoRoomId });
-        showToast("Rematch created!", "success");
-      } catch (err) {
-        showToast(err.message, "error");
+      const oldSnap = await get(ref(rtdb, `bingoRooms/${state.activeBingoRoomId}`));
+      if (!oldSnap.exists()) return;
+      const old = oldSnap.val();
+      if (old.rematchRoomId) {
+        enterBingoRoom(old.rematchRoomId);
+        return;
       }
+
+      const newRef = push(ref(rtdb, "bingoRooms"));
+      await set(newRef, {
+        players: old.players,
+        status: "active",
+        turnUid: old.players[1],
+        targetLines: old.targetLines || 1,
+        calledNumbers: [],
+        linesCompleted: { [old.players[0]]: 0, [old.players[1]]: 0 },
+        boards: {
+          [old.players[0]]: generateShuffledBoard(),
+          [old.players[1]]: generateShuffledBoard()
+        },
+        winnerUid: null,
+        createdAt: Date.now()
+      });
+
+      for (const pUid of old.players) {
+        await update(ref(rtdb, `groupMembers/${pUid}`), {
+          status: "in-match",
+          currentActivity: "Playing Bingo 1v1",
+          activeBingoRoomId: newRef.key
+        });
+      }
+      await update(ref(rtdb, `bingoRooms/${state.activeBingoRoomId}`), { rematchRoomId: newRef.key });
+      enterBingoRoom(newRef.key);
     });
 
     function exitBingoUI() {
       if (state.unsubs.bingoRoom) state.unsubs.bingoRoom();
-      if (state.unsubs.bingoPrivate) state.unsubs.bingoPrivate();
       state.activeBingoRoomId = null;
       $("bingo-match-container").style.display = "none";
       $("bingo-lobby-container").style.display = "block";
@@ -2412,9 +2537,7 @@
     $("btn-bingo-leave").addEventListener("click", exitBingoUI);
     $("btn-bingo-back-lobby").addEventListener("click", exitBingoUI);
 
-    // =========================================================
-    // GAME 2: ROAST BATTLE (GROUP GAME)
-    // =========================================================
+    // ROAST BATTLE
     function cleanupRoastListeners() {
       if (state.unsubs.roastRoom) state.unsubs.roastRoom();
       if (state.unsubs.roastMessages) state.unsubs.roastMessages();
@@ -2424,31 +2547,28 @@
 
     function initRoastRoomListener() {
       cleanupRoastListeners();
-      const roomRef = doc(db, "roastRooms", "mainArena");
-
-      state.unsubs.roastRoom = onSnapshot(roomRef, (snap) => {
-        const room = snap.exists() ? snap.data() : { status: "waiting", readyUids: [] };
+      const roomRef = ref(rtdb, "roastRooms/mainArena");
+      const unsubRoom = onValue(roomRef, (snap) => {
+        const room = snap.exists() ? snap.val() : { status: "waiting", readyUids: [] };
         renderRoastRoom(room);
       });
+      state.unsubs.roastRoom = () => unsubRoom();
 
-      const msgsQ = query(
-        collection(db, "roastRooms", "mainArena", "messages"),
-        orderBy("createdAt", "asc"),
-        limit(100)
-      );
-      state.unsubs.roastMessages = onSnapshot(msgsQ, (snap) => {
-        renderRoastMessages(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
+      const msgsRef = ref(rtdb, "roastRooms/mainArena/messages");
+      const unsubMsgs = onValue(msgsRef, (snap) => {
+        const raw = snap.val() || {};
+        const arr = Object.entries(raw)
+          .map(([id, v]) => ({ id, ...v }))
+          .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        renderRoastMessages(arr);
       });
+      state.unsubs.roastMessages = () => unsubMsgs();
 
-      const commQ = query(
-        collection(db, "roastRooms", "mainArena", "comments"),
-        orderBy("createdAt", "desc"),
-        limit(40)
-      );
-      state.unsubs.roastComments = onSnapshot(commQ, (snap) => {
-        const list = $("roast-comments-list");
-        const items = snap.docs.map((d) => d.data());
-        list.innerHTML = items.length
+      const commRef = ref(rtdb, "roastRooms/mainArena/comments");
+      const unsubComm = onValue(commRef, (snap) => {
+        const raw = snap.val() || {};
+        const items = Object.values(raw).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        $("roast-comments-list").innerHTML = items.length
           ? items
               .map(
                 (c) => `
@@ -2461,12 +2581,11 @@
               .join("")
           : `<div class="card-subtitle">No crowd comments yet.</div>`;
       });
+      state.unsubs.roastComments = () => unsubComm();
     }
 
-    let currentRoastRoom = null;
-
     function renderRoastRoom(room) {
-      currentRoastRoom = room;
+      state.currentRoastRoom = room;
       const myUid = state.user.uid;
       const readyUids = room.readyUids || [];
       const isReady = readyUids.includes(myUid);
@@ -2495,7 +2614,6 @@
         return;
       }
 
-      // Battle or Voting Phase
       $("roast-waiting-card").style.display = "none";
       $("roast-stage-card").style.display = "block";
 
@@ -2507,8 +2625,9 @@
       $("roast-c2-name").textContent = state.members[c2]?.displayName || "Contestant 2";
       $("roast-c2-avatar").textContent = state.members[c2]?.avatarLetter || "2";
 
-      const v1 = Object.values(room.votes || {}).filter((v) => v === c1).length;
-      const v2 = Object.values(room.votes || {}).filter((v) => v === c2).length;
+      const votesMap = room.votes || {};
+      const v1 = Object.values(votesMap).filter((v) => v === c1).length;
+      const v2 = Object.values(votesMap).filter((v) => v === c2).length;
       $("roast-c1-votes").textContent = `${v1} vote${v1 === 1 ? "" : "s"}`;
       $("roast-c2-votes").textContent = `${v2} vote${v2 === 1 ? "" : "s"}`;
 
@@ -2518,20 +2637,16 @@
       document.querySelectorAll(".roast-vote-btn").forEach((btn) => {
         const targetUid = room.contestants?.[Number(btn.dataset.slot)];
         btn.style.display = room.status === "voting" && !isContestant ? "inline-flex" : "none";
-        btn.disabled = Boolean(room.votes?.[myUid]);
+        btn.disabled = Boolean(votesMap[myUid]);
         btn.onclick = async () => {
-          try {
-            await fnRoastCastVote({ targetUid });
-            showToast("Vote locked in!", "success");
-          } catch (err) {
-            showToast(err.message, "error");
-          }
+          await update(ref(rtdb, `roastRooms/mainArena/votes`), { [myUid]: targetUid });
+          showToast("Vote locked in!", "success");
         };
       });
 
       if (state.roastTimerInterval) clearInterval(state.roastTimerInterval);
       state.roastTimerInterval = setInterval(() => {
-        const endMs = room.phaseEndsAt?.toMillis ? room.phaseEndsAt.toMillis() : 0;
+        const endMs = room.phaseEndsAt || 0;
         const diff = Math.max(0, Math.floor((endMs - Date.now()) / 1000));
         const mins = String(Math.floor(diff / 60)).padStart(2, "0");
         const secs = String(diff % 60).padStart(2, "0");
@@ -2547,7 +2662,7 @@
       }
 
       const emojis = ["😂", "🔥", "💀", "👏", "😭"];
-      const c2 = currentRoastRoom?.contestants?.[1];
+      const c2 = state.currentRoastRoom?.contestants?.[1];
 
       feed.innerHTML = messages
         .map((m) => {
@@ -2577,21 +2692,42 @@
 
       feed.querySelectorAll("[data-roast-msg]").forEach((btn) => {
         btn.onclick = async () => {
-          try {
-            await fnRoastToggleReaction({ messageId: btn.dataset.roastMsg, emoji: btn.dataset.emoji });
-          } catch (err) {
-            showToast(err.message, "error");
-          }
+          const msgId = btn.dataset.roastMsg;
+          const emoji = btn.dataset.emoji;
+          const myUid = state.user.uid;
+          await runTransaction(ref(rtdb, `roastRooms/mainArena/messages/${msgId}/reactions/${emoji}`), (cur) => {
+            const arr = Array.isArray(cur) ? cur : [];
+            if (arr.includes(myUid)) return arr.filter((u) => u !== myUid);
+            return [...arr, myUid];
+          });
         };
       });
     }
 
     $("btn-roast-ready").addEventListener("click", async () => {
-      try {
-        await fnRoastToggleReady({});
-      } catch (err) {
-        showToast(err.message, "error");
-      }
+      const myUid = state.user.uid;
+      const roomRef = ref(rtdb, "roastRooms/mainArena");
+
+      await runTransaction(roomRef, (cur) => {
+        const data = cur || { status: "waiting", readyUids: [] };
+        if (data.status !== "waiting") return data;
+        const setUids = new Set(data.readyUids || []);
+        if (setUids.has(myUid)) setUids.delete(myUid);
+        else setUids.add(myUid);
+        const arr = Array.from(setUids);
+
+        if (arr.length >= 3) {
+          const shuffled = arr.slice().sort(() => Math.random() - 0.5);
+          return {
+            status: "battle",
+            readyUids: [],
+            contestants: [shuffled[0], shuffled[1]],
+            phaseEndsAt: Date.now() + 5 * 60 * 1000,
+            votes: {}
+          };
+        }
+        return { ...data, status: "waiting", readyUids: arr };
+      });
     });
 
     $("roast-composer-form").addEventListener("submit", async (e) => {
@@ -2599,12 +2735,23 @@
       const input = $("roast-input");
       const text = input.value.trim();
       if (!text) return;
-      input.value = "";
-      try {
-        await fnRoastSendMessage({ text });
-      } catch (err) {
-        showToast(err.message, "error");
+      const room = state.currentRoastRoom;
+      if (!room || room.status !== "battle" || !room.contestants?.includes(state.user.uid)) {
+        showToast("Only active contestants can send roasts during the battle.", "error");
+        return;
       }
+      if (Date.now() > (room.phaseEndsAt || 0)) {
+        showToast("The 5-minute roast timer has ended!", "error");
+        return;
+      }
+      input.value = "";
+      await push(ref(rtdb, "roastRooms/mainArena/messages"), {
+        uid: state.user.uid,
+        displayName: state.profile.displayName,
+        text,
+        reactions: {},
+        createdAt: Date.now()
+      });
     });
 
     $("roast-comment-form").addEventListener("submit", async (e) => {
@@ -2613,25 +2760,47 @@
       const text = input.value.trim();
       if (!text) return;
       input.value = "";
-      await addDoc(collection(db, "roastRooms", "mainArena", "comments"), {
+      await push(ref(rtdb, "roastRooms/mainArena/comments"), {
         uid: state.user.uid,
         displayName: state.profile.displayName,
         text,
-        createdAt: serverTimestamp()
+        createdAt: Date.now()
       });
     });
 
     $("btn-roast-force-advance").addEventListener("click", async () => {
-      try {
-        await fnRoastAdvanceState({});
-      } catch (err) {
-        showToast(err.message, "error");
+      const roomRef = ref(rtdb, "roastRooms/mainArena");
+      const snap = await get(roomRef);
+      if (!snap.exists()) return;
+      const room = snap.val();
+
+      if (room.status === "battle") {
+        await update(roomRef, {
+          status: "voting",
+          phaseEndsAt: Date.now() + 60 * 1000
+        });
+        showToast("Voting is now open!", "success");
+      } else if (room.status === "voting") {
+        const [c1, c2] = room.contestants || [];
+        const votes = Object.values(room.votes || {});
+        const v1 = votes.filter((v) => v === c1).length;
+        const v2 = votes.filter((v) => v === c2).length;
+        const winnerUid = v1 > v2 ? c1 : v2 > v1 ? c2 : null;
+
+        await recordWinAndHistory({
+          gameType: "roast",
+          gameTitle: "Roast Battle",
+          playerUids: [c1, c2],
+          winnerUid,
+          summary: `Final crowd vote: ${v1} - ${v2}`
+        });
+
+        await set(roomRef, { status: "waiting", readyUids: [], contestants: [], votes: {}, messages: {}, comments: {} });
+        showToast("Roast Battle finished! Back to waiting room.", "success");
       }
     });
 
-    // =========================================================
-    // GAME 3: HIGHER OR LOWER (1 VS 1)
-    // =========================================================
+    // HIGHER OR LOWER 1V1
     function renderHlLobby() {
       const container = $("hl-lobby-players");
       const others = Object.entries(state.members)
@@ -2669,9 +2838,10 @@
       $("hl-lobby-container").style.display = "none";
       $("hl-match-container").style.display = "block";
 
-      state.unsubs.hlRoom = onSnapshot(doc(db, "higherLowerRooms", roomId), (snap) => {
+      const roomRef = ref(rtdb, `higherLowerRooms/${roomId}`);
+      const unsub = onValue(roomRef, (snap) => {
         if (!snap.exists()) return;
-        const room = snap.data();
+        const room = snap.val();
         if (room.rematchRoomId && room.rematchRoomId !== roomId) {
           enterHlRoom(room.rematchRoomId);
           return;
@@ -2729,11 +2899,13 @@
           $("hl-gameover-box").style.display = "block";
           const won = room.winnerUid === myUid;
           $("hl-winner-heading").textContent = won ? "You guessed it! Victory!" : `${state.members[room.winnerUid]?.displayName || "Opponent"} won!`;
-          $("hl-revealed-secrets").textContent = `Revealed secrets — ${state.members[myUid]?.displayName}: ${room.revealedSecrets?.[myUid]} | ${state.members[oppUid]?.displayName}: ${room.revealedSecrets?.[oppUid]}`;
+          $("hl-revealed-secrets").textContent = `Revealed secrets — ${state.members[myUid]?.displayName}: ${room.secrets?.[myUid]} | ${state.members[oppUid]?.displayName}: ${room.secrets?.[oppUid]}`;
         } else {
           $("hl-gameover-box").style.display = "none";
         }
       });
+
+      state.unsubs.hlRoom = () => unsub();
     }
 
     $("hl-secret-form").addEventListener("submit", async (e) => {
@@ -2743,13 +2915,20 @@
         showToast("Enter an integer between 1 and 100.", "error");
         return;
       }
-      try {
-        await fnHlSubmitSecret({ roomId: state.activeHlRoomId, secretNumber: val });
-        $("hl-secret-input").value = "";
-        showToast("Secret locked securely!", "success");
-      } catch (err) {
-        showToast(err.message, "error");
-      }
+
+      const myUid = state.user.uid;
+      const roomRef = ref(rtdb, `higherLowerRooms/${state.activeHlRoomId}`);
+      await runTransaction(roomRef, (cur) => {
+        if (!cur || cur.status !== "setup") return cur;
+        cur.secrets = { ...(cur.secrets || {}), [myUid]: val };
+        cur.secretsLocked = { ...(cur.secretsLocked || {}), [myUid]: true };
+        if (cur.players.every((p) => cur.secretsLocked[p] === true)) {
+          cur.status = "active";
+        }
+        return cur;
+      });
+      $("hl-secret-input").value = "";
+      showToast("Secret locked!", "success");
     });
 
     $("hl-guess-form").addEventListener("submit", async (e) => {
@@ -2760,19 +2939,79 @@
         return;
       }
       $("hl-guess-input").value = "";
-      try {
-        await fnHlSubmitGuess({ roomId: state.activeHlRoomId, guess });
-      } catch (err) {
-        showToast(err.message, "error");
+
+      const myUid = state.user.uid;
+      const roomRef = ref(rtdb, `higherLowerRooms/${state.activeHlRoomId}`);
+      let finished = false;
+
+      await runTransaction(roomRef, (cur) => {
+        if (!cur || cur.status !== "active" || cur.turnUid !== myUid) return cur;
+        const oppUid = cur.players.find((p) => p !== myUid);
+        const target = Number(cur.secrets?.[oppUid]);
+        let result = "CORRECT";
+        if (guess < target) result = "HIGHER";
+        else if (guess > target) result = "LOWER";
+
+        cur.guesses = [...(cur.guesses || []), { guesserUid: myUid, guess, result }];
+        cur.turnUid = oppUid;
+
+        if (result === "CORRECT") {
+          cur.status = "completed";
+          cur.winnerUid = myUid;
+          finished = true;
+        }
+        return cur;
+      });
+
+      if (finished) {
+        const latest = (await get(roomRef)).val();
+        await recordWinAndHistory({
+          gameType: "higherlower",
+          gameTitle: "Higher or Lower 1v1",
+          playerUids: latest.players,
+          winnerUid: latest.winnerUid,
+          summary: `Guessed ${latest.secrets[latest.players.find((p) => p !== latest.winnerUid)]} in ${(latest.guesses || []).length} turns`
+        });
+        for (const pUid of latest.players) {
+          await update(ref(rtdb, `groupMembers/${pUid}`), {
+            status: "available",
+            currentActivity: "In Lobby",
+            activeHlRoomId: null
+          });
+        }
       }
     });
 
     $("btn-hl-rematch").addEventListener("click", async () => {
-      try {
-        await fnHlRequestRematch({ roomId: state.activeHlRoomId });
-      } catch (err) {
-        showToast(err.message, "error");
+      const oldSnap = await get(ref(rtdb, `higherLowerRooms/${state.activeHlRoomId}`));
+      if (!oldSnap.exists()) return;
+      const old = oldSnap.val();
+      if (old.rematchRoomId) {
+        enterHlRoom(old.rematchRoomId);
+        return;
       }
+
+      const newRef = push(ref(rtdb, "higherLowerRooms"));
+      await set(newRef, {
+        players: old.players,
+        status: "setup",
+        turnUid: old.players[1],
+        secretsLocked: { [old.players[0]]: false, [old.players[1]]: false },
+        secrets: {},
+        guesses: [],
+        winnerUid: null,
+        createdAt: Date.now()
+      });
+
+      for (const pUid of old.players) {
+        await update(ref(rtdb, `groupMembers/${pUid}`), {
+          status: "in-match",
+          currentActivity: "Playing Higher or Lower",
+          activeHlRoomId: newRef.key
+        });
+      }
+      await update(ref(rtdb, `higherLowerRooms/${state.activeHlRoomId}`), { rematchRoomId: newRef.key });
+      enterHlRoom(newRef.key);
     });
 
     function exitHlUI() {

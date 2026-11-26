@@ -1,1613 +1,2789 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#0a0a0f" />
-<title>Friends Arena</title>
-<style>
-:root{
-  --bg:#0a0a0f;--bg-2:#0f0f15;--surface:#16161e;--surface-2:#1e1e28;--surface-3:#26262f;
-  --border:rgba(255,255,255,.07);--border-2:rgba(255,255,255,.14);
-  --text:#f5f5f7;--muted:#8b8b96;--muted-2:#5c5c66;
-  --pink:#FE2C55;--pink-dim:rgba(254,44,85,.14);
-  --cyan:#25F4EE;--cyan-dim:rgba(37,244,238,.12);
-  --success:#22c55e;--warn:#f59e0b;--danger:#ef4444;
-  --r:16px;--r-sm:10px;--r-lg:22px;
-  --shadow:0 8px 32px rgba(0,0,0,.4);
-}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{
-  background:radial-gradient(1200px 600px at 50% -200px,rgba(254,44,85,.08),transparent 60%),
-             radial-gradient(900px 500px at 100% 100%,rgba(37,244,238,.05),transparent 60%),
-             var(--bg);
-  color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size:15px;line-height:1.5;letter-spacing:-.01em;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;
-}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-input,textarea{font:inherit;color:inherit}
-a{color:var(--cyan);text-decoration:none}
-.hidden{display:none!important}
-img{max-width:100%;display:block}
-::-webkit-scrollbar{width:6px;height:6px}
-::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:3px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0B0F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>FRIENDS ARENA — Private Multiplayer Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #09090C;
+      --bg-surface: #121217;
+      --bg-elevated: #1A1A22;
+      --bg-card: #16161D;
+      --bg-input: #0E0E13;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #FFFFFF;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --accent-pink: #FE2C55;
+      --accent-pink-hover: #E02046;
+      --accent-cyan: #25F4EE;
+      --accent-cyan-dim: rgba(37, 244, 238, 0.14);
+      --accent-pink-dim: rgba(254, 44, 85, 0.14);
+      --status-online: #10B981;
+      --status-busy: #F59E0B;
+      --status-ingame: #FE2C55;
+      --status-offline: #52525B;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --nav-height: 64px;
+      --header-height: 64px;
+    }
 
-#splash{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:9999;transition:opacity .35s}
-.splash-inner{text-align:center;max-width:340px;padding:24px}
-.splash-inner h1{font-size:26px;font-weight:900;letter-spacing:-.03em;background:linear-gradient(135deg,var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.splash-inner p{color:var(--muted);font-size:13px;margin-top:6px}
-.spinner{width:26px;height:26px;border:2px solid rgba(255,255,255,.08);border-top-color:var(--pink);border-radius:50%;animation:spin .7s linear infinite;margin:18px auto 0}
-@keyframes spin{to{transform:rotate(360deg)}}
-.boot-status{font-size:12px;color:var(--muted-2);margin-top:14px;min-height:18px;letter-spacing:.01em}
-.boot-error{margin-top:16px;padding:14px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);border-radius:12px;text-align:left}
-.boot-error h3{font-size:13px;color:#fca5a5;font-weight:700;margin-bottom:6px}
-.boot-error p{font-size:12px;color:#fecaca;line-height:1.5}
-.boot-error code{display:block;font-family:ui-monospace,Menlo,monospace;font-size:11px;background:rgba(0,0,0,.4);padding:6px 8px;border-radius:6px;margin-top:6px;color:#fca5a5;word-break:break-all}
-.boot-actions{margin-top:12px;display:flex;gap:8px}
-.boot-actions button{flex:1;padding:8px 12px;font-size:12px;font-weight:600;border-radius:8px}
-.boot-actions .retry{background:var(--pink);color:#fff}
-.boot-actions .diag{background:var(--surface-3);color:var(--text);border:1px solid var(--border)}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-.onboarding-wrap{min-height:100dvh;display:grid;place-items:center;padding:24px}
-.onboarding-card{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px 22px;box-shadow:var(--shadow)}
-.onboarding-card h1{font-size:22px;font-weight:800;margin-bottom:6px}
-.onboarding-card p{color:var(--muted);font-size:14px;margin-bottom:22px}
-.field{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
-.field label{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.field input{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 14px;font-size:15px;outline:none;transition:border-color .15s}
-.field input:focus{border-color:var(--pink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:var(--r-sm);font-weight:600;font-size:14px;transition:transform .08s,background .15s,opacity .15s;user-select:none}
-.btn:active{transform:scale(.97)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn-primary{background:var(--pink);color:#fff}
-.btn-secondary{background:var(--surface-3);color:var(--text);border:1px solid var(--border)}
-.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
-.btn-cyan{background:var(--cyan);color:#001a1a}
-.btn-danger{background:var(--danger);color:#fff}
-.btn-block{width:100%}
-.btn-sm{padding:8px 12px;font-size:13px;border-radius:8px}
-.btn-lg{padding:14px 22px;font-size:15px}
+    html, body {
+      height: 100%;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
 
-#app{min-height:100dvh;display:flex;flex-direction:column;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-@media(min-width:900px){#app{padding-bottom:0}}
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
 
-.app-header{
-  position:sticky;top:0;z-index:50;
-  background:rgba(10,10,15,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--border);
-  padding:12px 16px;
-  display:flex;align-items:center;gap:12px;
-}
-.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:17px;letter-spacing:-.02em}
-.brand-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--pink),var(--cyan));display:grid;place-items:center;font-size:14px;font-weight:900;color:#000}
-.header-online{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:6px 10px;border-radius:20px}
-.online-dot{width:6px;height:6px;border-radius:50%;background:var(--success);box-shadow:0 0 0 3px rgba(34,197,94,.18)}
-.header-btn{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--border);position:relative}
-.badge{position:absolute;top:-4px;right:-4px;background:var(--pink);color:#fff;font-size:10px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:grid;place-items:center;padding:0 4px}
-.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;flex-shrink:0}
-.avatar-sm{width:28px;height:28px;font-size:12px;border-radius:50%;display:grid;place-items:center;font-weight:700}
-.avatar-lg{width:64px;height:64px;font-size:26px;border-radius:50%;display:grid;place-items:center;font-weight:800}
-.avatar-xl{width:88px;height:88px;font-size:36px;border-radius:50%;display:grid;place-items:center;font-weight:800}
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: transform 0.14s ease, background-color 0.18s ease, opacity 0.18s ease, border-color 0.18s ease;
+    }
 
-main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:16px}
-@media(min-width:900px){main{padding:24px}}
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
 
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px}
-.card-tight{padding:12px}
-.card-title{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
 
-.winners-strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
-.winners-strip::-webkit-scrollbar{display:none}
-.winner-chip{flex-shrink:0;background:linear-gradient(135deg,var(--surface-2),var(--surface));border:1px solid var(--border);border-radius:12px;padding:10px 12px;min-width:170px;display:flex;flex-direction:column;gap:4px}
-.winner-chip .game{font-size:10px;color:var(--pink);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
-.winner-chip .who{font-size:13px;font-weight:600}
-.winner-chip .when{font-size:10px;color:var(--muted)}
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
 
-.game-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(min-width:600px){.game-grid{grid-template-columns:repeat(3,1fr)}}
-.game-card{position:relative;background:linear-gradient(155deg,var(--surface-2),var(--surface));border:1px solid var(--border);border-radius:var(--r);padding:14px;overflow:hidden;display:flex;flex-direction:column;gap:6px;align-items:flex-start;transition:transform .12s;cursor:pointer;text-align:left}
-.game-card:hover{transform:translateY(-2px);border-color:var(--border-2)}
-.game-card .icon{font-size:22px;line-height:1}
-.game-card .name{font-weight:700;font-size:14px}
-.game-card .desc{font-size:11px;color:var(--muted);line-height:1.35}
-.game-card::after{content:"";position:absolute;inset:0;background:radial-gradient(200px 100px at 100% 0%,rgba(254,44,85,.08),transparent 70%);pointer-events:none}
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 99px;
+    }
 
-.online-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
-.online-strip::-webkit-scrollbar{display:none}
-.player-pill{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;padding:8px 4px;border-radius:10px;position:relative}
-.player-pill .status-dot{position:absolute;bottom:26px;right:14px;width:9px;height:9px;border-radius:50%;border:2px solid var(--bg)}
-.player-pill .name{font-size:11px;color:var(--muted);max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.status-online{background:var(--success)}
-.status-busy{background:var(--warn)}
-.status-ingame{background:var(--pink)}
-.status-offline{background:var(--muted-2)}
+    /* Connection Banner */
+    #offline-banner {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--accent-pink);
+      color: #fff;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      letter-spacing: 0.04em;
+    }
+    body.is-offline #offline-banner {
+      display: block;
+    }
 
-.chat-box{display:flex;flex-direction:column;height:360px}
-.chat-messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px}
-.chat-msg{display:flex;gap:8px;align-items:flex-start}
-.chat-msg.self{flex-direction:row-reverse}
-.chat-bubble{background:var(--surface-2);padding:8px 12px;border-radius:14px;max-width:75%;font-size:14px;line-height:1.4;word-wrap:break-word}
-.chat-msg.self .chat-bubble{background:var(--pink-dim);border:1px solid rgba(254,44,85,.22)}
-.chat-meta{font-size:10px;color:var(--muted-2);margin-top:3px;display:flex;gap:6px;align-items:center}
-.chat-msg.self .chat-meta{justify-content:flex-end}
-.chat-composer{display:flex;gap:8px;margin-top:10px;align-items:flex-end}
-.chat-composer textarea{flex:1;background:var(--surface-2);border:1px solid var(--border);border-radius:20px;padding:10px 14px;resize:none;max-height:100px;font-size:14px;outline:none;line-height:1.4}
-.chat-composer textarea:focus{border-color:var(--pink)}
-.chat-send{width:38px;height:38px;border-radius:50%;background:var(--pink);display:grid;place-items:center;flex-shrink:0;color:#fff}
-.chat-send:disabled{opacity:.4}
-.chat-report{font-size:10px;color:var(--muted-2);opacity:0;transition:opacity .15s;background:none;border:none;cursor:pointer}
-.chat-msg:hover .chat-report{opacity:1}
+    /* App Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
 
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(15,15,21,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
-@media(min-width:900px){.bottom-nav{display:none}}
-.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;color:var(--muted-2);font-size:10px;font-weight:600;transition:color .15s}
-.nav-item.active{color:var(--pink)}
-.nav-item svg{width:22px;height:22px}
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: calc(var(--header-height) + var(--safe-top));
+      padding: var(--safe-top) 16px 0;
+      background: rgba(9, 9, 12, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-.view{animation:fadeIn .2s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
 
-.section{margin-bottom:20px}
-.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.section-title{font-size:15px;font-weight:800;letter-spacing:-.01em}
-.section-sub{font-size:12px;color:var(--muted)}
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-pink), #991532);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.04em;
+      position: relative;
+      overflow: hidden;
+    }
 
-.player-row{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--border);margin-bottom:8px}
-.player-row .info{flex:1;min-width:0}
-.player-row .info .name{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.player-row .info .sub{font-size:11px;color:var(--muted);margin-top:1px}
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      right: -4px;
+      bottom: -4px;
+      width: 14px;
+      height: 14px;
+      background: var(--accent-cyan);
+      border-radius: 50%;
+    }
 
-.bingo-layout{display:grid;gap:16px}
-@media(min-width:800px){.bingo-layout{grid-template-columns:1fr 1fr;gap:20px}}
-.bingo-board-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px}
-.bingo-board-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;font-weight:600}
-.bingo-board{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;aspect-ratio:1;max-width:420px;margin:0 auto}
-.bingo-cell{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:14px;aspect-ratio:1;transition:background .15s}
-.bingo-cell.marked{background:var(--pink-dim);border-color:rgba(254,44,85,.4);color:var(--pink)}
-.bingo-cell.mine.marked{background:var(--cyan-dim);border-color:rgba(37,244,238,.4);color:var(--cyan)}
-.called-numbers{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
-.called-chip{width:30px;height:30px;border-radius:8px;background:var(--surface-3);display:grid;place-items:center;font-size:12px;font-weight:600}
-.called-chip.used{background:var(--pink);color:#fff}
-.turn-indicator{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;background:var(--pink-dim);color:var(--pink);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border:1px solid rgba(254,44,85,.3)}
-.turn-indicator.waiting{background:var(--surface-2);color:var(--muted);border-color:var(--border)}
+    .brand-title {
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.03em;
+    }
 
-.roast-contestants{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-.contestant-card{background:linear-gradient(155deg,var(--surface-2),var(--surface));border:1px solid var(--border);border-radius:var(--r);padding:16px;text-align:center}
-.contestant-card .name{font-weight:800;font-size:16px;margin-top:8px}
-.contestant-card .score{font-size:24px;font-weight:900;margin-top:4px;color:var(--pink)}
-.roast-feed{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px;max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
-.roast-msg{padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)}
-.roast-msg .author{font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:600}
-.roast-msg .text{font-size:14px;line-height:1.4}
-.roast-reactions{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
-.reaction-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:12px;background:var(--surface-3);font-size:12px;border:1px solid transparent;cursor:pointer}
-.reaction-chip.mine{background:var(--pink-dim);border-color:rgba(254,44,85,.4)}
-.timer-bar{height:4px;background:var(--surface-3);border-radius:2px;overflow:hidden;margin:8px 0}
-.timer-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:width 1s linear}
-.roast-countdown{font-size:12px;color:var(--muted);font-weight:600;text-align:center}
+    .brand-title span {
+      color: var(--accent-cyan);
+    }
 
-.hl-players{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.hl-player{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center}
-.hl-player.turn{border-color:var(--pink);background:var(--pink-dim)}
-.hl-guess-history{display:flex;flex-direction:column;gap:6px;max-height:280px;overflow-y:auto;margin-top:10px}
-.guess-item{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--surface-2);border-radius:10px;font-size:13px}
-.guess-item .result{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-.guess-item .result.higher{color:var(--cyan)}
-.guess-item .result.lower{color:var(--warn)}
-.guess-item .result.correct{color:var(--success)}
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-.leader-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--border);margin-bottom:6px}
-.leader-row.top{background:linear-gradient(90deg,rgba(254,44,85,.08),var(--surface))}
-.leader-rank{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:12px;background:var(--surface-3);flex-shrink:0}
-.leader-rank.rank-1{background:linear-gradient(135deg,#ffd700,#ff8c00);color:#000}
-.leader-rank.rank-2{background:linear-gradient(135deg,#c0c0c0,#808080);color:#000}
-.leader-rank.rank-3{background:linear-gradient(135deg,#cd7f32,#8b4513);color:#fff}
-.leader-stats{margin-left:auto;text-align:right;font-size:11px;color:var(--muted)}
+    .online-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
 
-.history-row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--border);margin-bottom:8px;cursor:pointer}
-.history-icon{width:36px;height:36px;border-radius:10px;background:var(--surface-3);display:grid;place-items:center;font-size:18px;flex-shrink:0}
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dot.online { background: var(--status-online); }
+    .dot.busy { background: var(--status-busy); }
+    .dot.in-match { background: var(--status-ingame); }
+    .dot.offline { background: var(--status-offline); }
 
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:100;display:grid;place-items:center;padding:16px;animation:fadeIn .15s}
-.modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:22px;max-width:440px;width:100%;max-height:85vh;overflow-y:auto;animation:popIn .2s}
-@keyframes popIn{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
-.modal h2{font-size:18px;font-weight:800;margin-bottom:6px}
-.modal .modal-sub{color:var(--muted);font-size:13px;margin-bottom:18px}
-.modal-actions{display:flex;gap:8px;margin-top:18px}
-.modal-actions .btn{flex:1}
+    .icon-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      color: var(--text-primary);
+    }
 
-#toast-root{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;pointer-events:none;width:calc(100% - 32px);max-width:380px}
-@media(min-width:900px){#toast-root{bottom:24px}}
-.toast{background:var(--surface-3);color:var(--text);padding:12px 16px;border-radius:12px;font-size:13px;font-weight:500;box-shadow:var(--shadow);border:1px solid var(--border-2);animation:toastIn .25s ease;pointer-events:auto}
-.toast.success{border-color:rgba(34,197,94,.4)}
-.toast.error{border-color:rgba(239,68,68,.4)}
-.toast.info{border-color:rgba(37,244,238,.4)}
-@keyframes toastIn{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: #22222C;
+    }
 
-.empty-state{text-align:center;padding:32px 16px;color:var(--muted)}
-.empty-state .icon{font-size:32px;margin-bottom:8px;opacity:.5}
-.empty-state .msg{font-size:13px}
-.loading-state{display:flex;justify-content:center;padding:32px}
-.offline-banner{position:fixed;top:0;left:0;right:0;background:var(--warn);color:#000;padding:6px 12px;text-align:center;font-size:12px;font-weight:600;z-index:150;transform:translateY(-100%);transition:transform .25s}
-.offline-banner.show{transform:none}
+    .badge-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 99px;
+      background: var(--accent-pink);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-.notif-item{padding:12px;border-radius:10px;background:var(--surface-2);margin-bottom:6px;border-left:3px solid var(--pink);font-size:13px}
-.notif-item.read{border-left-color:var(--muted-2);opacity:.7}
-.notif-item .time{font-size:10px;color:var(--muted-2);margin-top:2px}
+    .profile-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      border-radius: 99px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
 
-.row{display:flex;align-items:center;gap:8px}
-.grow{flex:1}
-.mt-2{margin-top:8px}.mt-4{margin-top:16px}.mb-2{margin-bottom:8px}.mb-4{margin-bottom:16px}
-.text-muted{color:var(--muted)}.text-pink{color:var(--pink)}.text-cyan{color:var(--cyan)}
-.text-xs{font-size:11px}.text-sm{font-size:13px}.fw-700{font-weight:700}
-</style>
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #09090C;
+      background: linear-gradient(135deg, var(--accent-cyan), #17B8B2);
+      flex-shrink: 0;
+      position: relative;
+      text-transform: uppercase;
+    }
+
+    .avatar.pink {
+      background: linear-gradient(135deg, var(--accent-pink), #FF6B88);
+      color: #fff;
+    }
+
+    .avatar.lg {
+      width: 56px;
+      height: 56px;
+      font-size: 22px;
+    }
+
+    .avatar-status {
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid var(--bg-surface);
+    }
+
+    .profile-chip-name {
+      font-size: 13px;
+      font-weight: 600;
+      max-width: 96px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Desktop Navigation Bar */
+    .desktop-nav {
+      display: none;
+      gap: 6px;
+    }
+
+    @media (min-width: 900px) {
+      .desktop-nav {
+        display: flex;
+      }
+      .mobile-nav {
+        display: none !important;
+      }
+    }
+
+    .nav-tab {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-tab.active {
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+    }
+
+    /* Live Winners Ticker */
+    .winners-strip {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow-x: auto;
+    }
+
+    .winners-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .winners-track {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .winners-track::-webkit-scrollbar { display: none; }
+
+    .winner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .winner-game-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--accent-pink-dim);
+      color: var(--accent-pink);
+      text-transform: uppercase;
+    }
+
+    .winner-game-tag.cyan {
+      background: var(--accent-cyan-dim);
+      color: var(--accent-cyan);
+    }
+
+    /* Main Content Container */
+    .main-container {
+      flex: 1;
+      padding: 16px 16px calc(var(--nav-height) + var(--safe-bottom) + 24px);
+    }
+
+    @media (min-width: 900px) {
+      .main-container {
+        padding: 24px;
+      }
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Grids */
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 1024px) {
+      .home-grid {
+        grid-template-columns: 1.35fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Game Selector Cards */
+    .games-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .games-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .game-card {
+      background: linear-gradient(160deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .game-card-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+
+    .badge-pink {
+      background: var(--accent-pink-dim);
+      color: var(--accent-pink);
+    }
+
+    .badge-cyan {
+      background: var(--accent-cyan-dim);
+      color: var(--accent-cyan);
+    }
+
+    .game-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .game-card p {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-primary {
+      background: var(--accent-pink);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-pink-hover);
+    }
+
+    .btn-cyan {
+      background: var(--accent-cyan);
+      color: #09090C;
+    }
+    .btn-cyan:hover:not(:disabled) {
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: #24242F;
+    }
+
+    .btn-ghost {
+      color: var(--text-secondary);
+      padding: 6px 10px;
+    }
+    .btn-ghost:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Inputs */
+    .input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--text-primary);
+      outline: none;
+    }
+    .input:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    /* Group Chat */
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      height: 410px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+      margin-bottom: 12px;
+    }
+
+    .chat-msg {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .chat-msg.self {
+      background: rgba(37, 244, 238, 0.06);
+      border: 1px solid rgba(37, 244, 238, 0.14);
+    }
+
+    .chat-msg-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chat-msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .chat-msg-author {
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .chat-msg-time {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .chat-msg-text {
+      font-size: 13.5px;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .report-link {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+    .report-link:hover {
+      color: var(--accent-pink);
+    }
+
+    .emoji-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      overflow-x: auto;
+    }
+
+    .emoji-chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 14px;
+    }
+
+    .chat-composer {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Player Lists */
+    .player-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .player-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .player-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .player-meta {
+      min-width: 0;
+    }
+
+    .player-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-activity {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Bingo Board */
+    .bingo-arena {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .bingo-arena {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+    }
+
+    .bingo-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .bingo-cell {
+      aspect-ratio: 1;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      color: var(--text-primary);
+      position: relative;
+    }
+
+    .bingo-cell:hover:not(:disabled):not(.marked) {
+      border-color: var(--accent-cyan);
+      background: rgba(37, 244, 238, 0.1);
+    }
+
+    .bingo-cell.marked {
+      background: var(--accent-pink);
+      border-color: var(--accent-pink);
+      color: #fff;
+    }
+
+    .bingo-cell.line-win {
+      background: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      color: #09090C;
+    }
+
+    .called-numbers-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .called-pill {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .called-pill.latest {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    /* Roast Battle */
+    .roast-stage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .contestant-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contestant-card.left {
+      border-top: 3px solid var(--accent-pink);
+    }
+    .contestant-card.right {
+      border-top: 3px solid var(--accent-cyan);
+    }
+
+    .timer-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 99px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-cyan);
+    }
+
+    .roast-feed {
+      max-height: 340px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .roast-bubble {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border-left: 3px solid var(--accent-pink);
+    }
+
+    .roast-bubble.right {
+      border-left: none;
+      border-right: 3px solid var(--accent-cyan);
+      text-align: right;
+    }
+
+    .reaction-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .roast-bubble.right .reaction-bar {
+      justify-content: flex-end;
+    }
+
+    .react-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 99px;
+      padding: 3px 9px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .react-btn.active {
+      border-color: var(--accent-cyan);
+      background: var(--accent-cyan-dim);
+    }
+
+    /* Higher or Lower */
+    .hl-arena {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .guess-history {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .guess-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Leaderboard Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    /* Bottom Mobile Navigation */
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      height: calc(var(--nav-height) + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
+      background: rgba(18, 18, 23, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .mobile-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .mobile-nav-btn.active {
+      color: var(--accent-cyan);
+    }
+
+    /* Modals & Drawers */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    /* Toast Stack */
+    .toast-container {
+      position: fixed;
+      top: calc(var(--header-height) + 12px);
+      right: 16px;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+      width: calc(100% - 32px);
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-cyan);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 13px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .toast.error { border-left-color: var(--accent-pink); }
+    .toast.success { border-left-color: var(--status-online); }
+
+    /* States */
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(255, 255, 255, 0.14);
+      border-top-color: var(--accent-cyan);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .pill-status {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+  </style>
 </head>
 <body>
+  <div id="offline-banner">OFFLINE — Reconnecting to Friends Arena...</div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-<!-- SPLASH / AUTH STATE -->
-<div id="splash">
-  <div class="splash-inner">
-    <h1>FRIENDS ARENA</h1>
-    <p id="splash-sub">Private gaming for your crew</p>
-    <div class="spinner" id="splash-spinner"></div>
-    <div class="boot-status" id="boot-status">Connecting to Firebase…</div>
-    <div id="boot-error" class="boot-error hidden">
-      <h3 id="boot-error-title">Auth error</h3>
-      <p id="boot-error-msg"></p>
-      <code id="boot-error-code"></code>
-      <div class="boot-actions">
-        <button class="retry" id="boot-retry">Retry</button>
-        <button class="diag" id="boot-diag">Show diagnostics</button>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand" id="nav-brand-home" role="button" tabindex="0" aria-label="Friends Arena Home">
+        <div class="brand-mark">FA</div>
+        <div class="brand-title">FRIENDS <span>ARENA</span></div>
       </div>
-    </div>
-  </div>
-</div>
 
-<div id="offline-banner" class="offline-banner">You are offline — reconnecting…</div>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <button class="nav-tab active" data-view="home">Home</button>
+        <button class="nav-tab" data-view="bingo">Bingo 1v1</button>
+        <button class="nav-tab" data-view="roast">Roast Battle</button>
+        <button class="nav-tab" data-view="higherlower">Higher / Lower</button>
+        <button class="nav-tab" data-view="leaderboard">Leaderboard & History</button>
+      </nav>
 
-<!-- ONBOARDING -->
-<div id="onboarding" class="onboarding-wrap hidden">
-  <div class="onboarding-card">
-    <h1>Welcome to Friends Arena</h1>
-    <p>Pick a display name to join your friend group.</p>
-    <div class="field">
-      <label for="onboard-name">Display name</label>
-      <input id="onboard-name" type="text" maxlength="20" placeholder="e.g. Neo" autocomplete="off" />
-    </div>
-    <button id="onboard-submit" class="btn btn-primary btn-block btn-lg">Enter Arena</button>
-    <p class="text-xs text-muted mt-4" style="text-align:center">You can change this later in your profile.</p>
-  </div>
-</div>
-
-<!-- APP -->
-<div id="app" class="hidden">
-  <header class="app-header">
-    <div class="brand"><div class="brand-mark">FA</div><span>Friends Arena</span></div>
-    <div class="header-online"><span class="online-dot"></span><span id="online-count">0</span>&nbsp;online</div>
-    <button class="header-btn" id="notif-btn" aria-label="Notifications">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
-      <span id="notif-badge" class="badge hidden">0</span>
-    </button>
-    <button id="profile-btn" aria-label="Profile"><div id="header-avatar" class="avatar" style="background:var(--pink);color:#fff">?</div></button>
-  </header>
-
-  <main>
-    <section id="view-home" class="view">
-      <div class="section">
-        <div class="section-header"><div class="section-title">🔥 Live Winners</div></div>
-        <div id="winners-strip" class="winners-strip"><div class="empty-state" style="padding:16px"><div class="msg">No wins yet — be the first!</div></div></div>
-      </div>
-      <div class="section">
-        <div class="section-header"><div class="section-title">Games</div><div class="section-sub">Pick your battle</div></div>
-        <div class="game-grid">
-          <button class="game-card" data-nav="bingo"><div class="icon">🎯</div><div class="name">Bingo 1v1</div><div class="desc">Call numbers, complete lines</div></button>
-          <button class="game-card" data-nav="roast"><div class="icon">🔥</div><div class="name">Roast Battle</div><div class="desc">Group comedy showdown</div></button>
-          <button class="game-card" data-nav="hl"><div class="icon">🔢</div><div class="name">Higher / Lower</div><div class="desc">Guess the secret number</div></button>
+      <div class="topbar-right">
+        <div class="online-pill" title="Online group members">
+          <span class="dot online"></span>
+          <span id="online-count">0</span> online
         </div>
+
+        <button class="icon-btn" id="btn-notifications" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="badge-count" id="notif-badge" style="display:none;">0</span>
+        </button>
+
+        <button class="profile-chip" id="btn-open-profile" aria-label="Edit Profile">
+          <div class="avatar" id="header-avatar">?</div>
+          <span class="profile-chip-name" id="header-username">Player</span>
+        </button>
       </div>
-      <div class="section">
-        <div class="section-header"><div class="section-title">Online Now</div><div class="section-sub" id="online-sub"></div></div>
-        <div id="online-strip" class="online-strip"><div class="empty-state" style="padding:16px"><div class="msg">Nobody online</div></div></div>
+    </header>
+
+    <!-- Live Winners Ticker -->
+    <div class="winners-strip" aria-label="Live Winners Feed">
+      <div class="winners-label">
+        <span class="dot online"></span> LIVE WINNERS
       </div>
-      <div class="section">
-        <div class="card">
-          <div class="card-title">Group Chat <span class="section-sub">live</span></div>
-          <div class="chat-box">
-            <div id="chat-messages" class="chat-messages"></div>
-            <div class="chat-composer">
-              <textarea id="chat-input" rows="1" placeholder="Message the group…" maxlength="500"></textarea>
-              <button id="chat-send" class="chat-send" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></button>
+      <div class="winners-track" id="live-winners-track">
+        <span class="card-subtitle">Waiting for live match results...</span>
+      </div>
+    </div>
+
+    <!-- Main Views -->
+    <main class="main-container">
+      <!-- HOME VIEW -->
+      <section id="view-home" class="view-section active">
+        <div class="home-grid">
+          <div class="stack">
+            <!-- Game Selection Cards -->
+            <div class="games-grid">
+              <button class="game-card" data-jump="bingo">
+                <div>
+                  <span class="game-card-badge badge-pink">1 VS 1 TACTICAL</span>
+                  <h3>Bingo Duel</h3>
+                  <p>5×5 randomized grids. Take turns calling 1–25. First to 1 or 5 lines wins.</p>
+                </div>
+                <span class="btn btn-secondary btn-sm">Enter Lobby →</span>
+              </button>
+
+              <button class="game-card" data-jump="roast">
+                <div>
+                  <span class="game-card-badge badge-cyan">GROUP SHOWDOWN</span>
+                  <h3>Roast Battle</h3>
+                  <p>2 random contestants, 5-minute timer, live emoji reactions & crowd vote.</p>
+                </div>
+                <span class="btn btn-secondary btn-sm">Join Waiting Room →</span>
+              </button>
+
+              <button class="game-card" data-jump="higherlower">
+                <div>
+                  <span class="game-card-badge badge-pink">1 VS 1 MIND GAME</span>
+                  <h3>Higher or Lower</h3>
+                  <p>Lock a secret number (1–100). Outsmart your rival turn by turn.</p>
+                </div>
+                <span class="btn btn-secondary btn-sm">Challenge Friend →</span>
+              </button>
+            </div>
+
+            <!-- Live Group Chat -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Group Chat</h2>
+                  <p class="card-subtitle">Private squad channel • Real-time</p>
+                </div>
+                <span class="pill-status" id="chat-rate-indicator">Ready</span>
+              </div>
+
+              <div class="chat-box">
+                <div class="chat-messages" id="chat-messages">
+                  <div class="empty-state"><div class="spinner"></div></div>
+                </div>
+
+                <div class="emoji-bar" id="chat-emoji-bar">
+                  <button type="button" class="emoji-chip" data-emoji="🔥">🔥</button>
+                  <button type="button" class="emoji-chip" data-emoji="😂">😂</button>
+                  <button type="button" class="emoji-chip" data-emoji="💀">💀</button>
+                  <button type="button" class="emoji-chip" data-emoji="👑">👑</button>
+                  <button type="button" class="emoji-chip" data-emoji="🎯">🎯</button>
+                  <button type="button" class="emoji-chip" data-emoji="GG">GG</button>
+                </div>
+
+                <form class="chat-composer" id="chat-form">
+                  <input type="text" id="chat-input" class="input" placeholder="Message the squad..." maxlength="280" autocomplete="off" />
+                  <button type="submit" class="btn btn-primary" id="chat-send-btn">Send</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Online Players & Leaderboard Preview -->
+          <div class="stack">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Squad Roster</h2>
+                  <p class="card-subtitle">Live presence & quick challenges</p>
+                </div>
+              </div>
+              <div class="player-list" id="home-players-list">
+                <div class="empty-state"><div class="spinner"></div></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Top Contenders</h2>
+                  <p class="card-subtitle">Verified server-side rankings</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-jump="leaderboard">Full Board</button>
+              </div>
+              <div id="home-leaderboard-preview">
+                <div class="empty-state"><div class="spinner"></div></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Recent Matches</h2>
+                  <p class="card-subtitle">Tap any match for details</p>
+                </div>
+              </div>
+              <div class="player-list" id="home-recent-matches">
+                <div class="empty-state">No completed matches yet.</div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <div class="section">
-        <div class="section-header"><div class="section-title">Leaderboard</div><button class="btn btn-ghost btn-sm" data-nav="leaderboard">View all →</button></div>
-        <div id="home-leaderboard"></div>
-      </div>
-    </section>
+      </section>
 
-    <section id="view-bingo" class="view hidden">
-      <div class="section">
-        <div class="section-header"><div class="section-title">🎯 Bingo 1v1</div><div class="section-sub" id="bingo-mode-label"></div></div>
-        <div id="bingo-lobby"></div>
-        <div id="bingo-room" class="hidden"></div>
-      </div>
-    </section>
+      <!-- BINGO VIEW -->
+      <section id="view-bingo" class="view-section">
+        <div id="bingo-lobby-container" class="stack">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Bingo 1v1 Lobby</h2>
+                <p class="card-subtitle">Challenge an available friend to a private 5×5 duel</p>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <label for="bingo-mode-select" class="card-subtitle">Win Mode:</label>
+                <select id="bingo-mode-select" class="input" style="width:auto;padding:6px 10px;font-size:13px;">
+                  <option value="1">1 Line (Quick)</option>
+                  <option value="5">5 Lines (Full Bingo)</option>
+                </select>
+              </div>
+            </div>
+            <div class="player-list" id="bingo-lobby-players">
+              <div class="empty-state">Loading available players...</div>
+            </div>
+          </div>
+        </div>
 
-    <section id="view-roast" class="view hidden">
-      <div class="section">
-        <div class="section-header"><div class="section-title">🔥 Roast Battle</div><div class="section-sub" id="roast-phase-label"></div></div>
-        <div id="roast-content"></div>
-      </div>
-    </section>
+        <div id="bingo-match-container" style="display:none;">
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-header" style="margin-bottom:0;">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="game-card-badge badge-pink" id="bingo-match-mode-badge">1 LINE WINS</span>
+                  <span class="pill-status" id="bingo-turn-banner">Waiting...</span>
+                </div>
+                <h2 class="card-title" style="margin-top:6px;" id="bingo-versus-title">Player A vs Player B</h2>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="btn-bingo-leave">Leave Room</button>
+            </div>
+          </div>
 
-    <section id="view-hl" class="view hidden">
-      <div class="section">
-        <div class="section-header"><div class="section-title">🔢 Higher or Lower</div><div class="section-sub">1v1 secret number duel</div></div>
-        <div id="hl-lobby"></div>
-        <div id="hl-room" class="hidden"></div>
-      </div>
-    </section>
+          <div class="bingo-arena">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Your Board</h3>
+                <span class="game-card-badge badge-cyan" id="bingo-my-lines">0 / 1 Lines</span>
+              </div>
+              <div class="bingo-grid" id="bingo-my-grid"></div>
+            </div>
 
-    <section id="view-leaderboard" class="view hidden">
-      <div class="section"><div class="section-header"><div class="section-title">🏆 Leaderboard</div></div><div id="leaderboard-list"></div></div>
-    </section>
+            <div class="stack">
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title" id="bingo-opp-name">Opponent</h3>
+                  <span class="game-card-badge badge-pink" id="bingo-opp-lines">0 / 1 Lines</span>
+                </div>
+                <p class="card-subtitle">Opponent grid stays hidden until match completion to preserve strategy. Line progress updates live.</p>
+                <div id="bingo-opp-revealed-grid" class="bingo-grid" style="margin-top:12px;display:none;"></div>
+              </div>
 
-    <section id="view-history" class="view hidden">
-      <div class="section"><div class="section-header"><div class="section-title">📜 Game History</div></div><div id="history-list"></div></div>
-    </section>
+              <div class="card">
+                <h3 class="card-title">Called Numbers (<span id="bingo-called-count">0</span>/25)</h3>
+                <div class="called-numbers-wrap" id="bingo-called-list"></div>
+              </div>
 
-    <section id="view-profile" class="view hidden"><div id="profile-content"></div></section>
-  </main>
+              <div id="bingo-gameover-card" class="card" style="display:none;border-color:var(--accent-cyan);">
+                <h3 class="card-title" id="bingo-winner-text">Match Complete</h3>
+                <p class="card-subtitle" style="margin:6px 0 12px;">Results have been recorded to the group leaderboard.</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button class="btn btn-cyan" id="btn-bingo-rematch">Request Rematch</button>
+                  <button class="btn btn-secondary" id="btn-bingo-back-lobby">Back to Lobby</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-  <nav class="bottom-nav">
-    <button class="nav-item active" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></button>
-    <button class="nav-item" data-nav="bingo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>Bingo</span></button>
-    <button class="nav-item" data-nav="roast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2s4 5 4 9a4 4 0 0 1-8 0c0-4 4-9 4-9z"/></svg><span>Roast</span></button>
-    <button class="nav-item" data-nav="hl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg><span>H/L</span></button>
-    <button class="nav-item" data-nav="leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/><path d="M4 22h16"/></svg><span>Rank</span></button>
-  </nav>
-</div>
+      <!-- ROAST BATTLE VIEW -->
+      <section id="view-roast" class="view-section">
+        <div class="stack">
+          <!-- Waiting Room -->
+          <div id="roast-waiting-card" class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Roast Battle — Waiting Room</h2>
+                <p class="card-subtitle">Minimum 3 online squad members required. When all active players are Ready, 2 contestants are randomly drafted.</p>
+              </div>
+              <button class="btn btn-primary" id="btn-roast-ready">Click Ready</button>
+            </div>
+            <div class="player-list" id="roast-ready-list">
+              <div class="empty-state">Loading waiting room...</div>
+            </div>
+          </div>
 
-<div id="modal-root"></div>
-<div id="toast-root"></div>
+          <!-- Active Battle / Voting Stage -->
+          <div id="roast-stage-card" class="card" style="display:none;">
+            <div class="card-header">
+              <div>
+                <span class="game-card-badge badge-pink" id="roast-phase-badge">LIVE BATTLE</span>
+                <h2 class="card-title" style="margin-top:4px;">Keep it playful — zero threats or personal attacks</h2>
+              </div>
+              <div class="timer-pill" id="roast-timer">05:00</div>
+            </div>
 
-<script type="module">
-/* ============================================================
-   FRIENDS ARENA — frontend (v2 with robust auth bootstrap)
-   ============================================================ */
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import {
-  getFirestore, doc, getDoc, setDoc, updateDoc, addDoc,
-  collection, query, where, orderBy, limit, onSnapshot,
-  serverTimestamp, runTransaction, getDocs
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-import {
-  getDatabase, ref as rref, set as rset, onValue,
-  serverTimestamp as rserverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
-import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-functions.js";
+            <div class="roast-stage">
+              <div class="contestant-card left">
+                <div class="avatar pink lg" id="roast-c1-avatar">A</div>
+                <strong id="roast-c1-name">Contestant 1</strong>
+                <span class="card-subtitle" id="roast-c1-votes">0 votes</span>
+                <button class="btn btn-primary btn-sm roast-vote-btn" data-slot="0" style="display:none;width:100%;">Vote Contestant 1</button>
+              </div>
+              <div class="contestant-card right">
+                <div class="avatar lg" id="roast-c2-avatar">B</div>
+                <strong id="roast-c2-name">Contestant 2</strong>
+                <span class="card-subtitle" id="roast-c2-votes">0 votes</span>
+                <button class="btn btn-cyan btn-sm roast-vote-btn" data-slot="1" style="display:none;width:100%;">Vote Contestant 2</button>
+              </div>
+            </div>
 
-/* ---------------- Firebase config (yours) ---------------- */
-const firebaseConfig = {
-  apiKey: "AIzaSyCayGcfnpCAGNDph3YTyEA9_KDdD2C5Fg0",
-  authDomain: "my-tiktok-cbd6f.firebaseapp.com",
-  databaseURL: "https://my-tiktok-cbd6f-default-rtdb.firebaseio.com",
-  projectId: "my-tiktok-cbd6f",
-  storageBucket: "my-tiktok-cbd6f.firebasestorage.app",
-  messagingSenderId: "964441294320",
-  appId: "1:964441294320:web:4c8da74a0cee8ed2644935"
-};
+            <!-- Roast Feed -->
+            <div class="roast-feed" id="roast-messages-feed"></div>
 
-/* ---------------- Init ---------------- */
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const rtdb = getDatabase(app);
-const fns = getFunctions(app);
+            <!-- Contestant Composer -->
+            <form id="roast-composer-form" class="chat-composer" style="margin-top:12px;display:none;">
+              <input type="text" id="roast-input" class="input" placeholder="Drop your roast line (max 240 chars)..." maxlength="240" autocomplete="off" />
+              <button type="submit" class="btn btn-primary">Send Roast</button>
+            </form>
 
-/* ---------------- State ---------------- */
-const state = {
-  uid: null, profile: null, view: 'home', presence: 'online',
-  unsubs: [], presenceRef: null,
-  currentRoomId: null, currentRoomType: null,
-  lastChatAt: 0, notifications: []
-};
+            <!-- Spectator Comments -->
+            <div style="margin-top:18px;border-top:1px solid var(--border-subtle);padding-top:14px;">
+              <h3 class="card-title" style="font-size:13.5px;margin-bottom:8px;">Crowd Commentary</h3>
+              <div id="roast-comments-list" class="player-list" style="max-height:160px;overflow-y:auto;margin-bottom:10px;"></div>
+              <form id="roast-comment-form" class="chat-composer">
+                <input type="text" id="roast-comment-input" class="input" placeholder="React or comment from the crowd..." maxlength="160" autocomplete="off" />
+                <button type="submit" class="btn btn-secondary">Comment</button>
+              </form>
+            </div>
 
-/* ---------------- Utilities ---------------- */
-const $  = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const escapeHtml = (s='') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const formatTime = (ts) => {
-  if (!ts) return '';
-  const d = ts.toDate ? ts.toDate() : new Date(ts);
-  const diff = (Date.now() - d) / 1000;
-  if (diff < 60) return 'just now';
-  if (diff < 3600) return `${Math.floor(diff/60)}m ago`;
-  if (diff < 86400) return `${Math.floor(diff/3600)}h ago`;
-  return d.toLocaleDateString();
-};
-const avatarColor = (uid='') => {
-  const colors = ['#FE2C55','#25F4EE','#f59e0b','#22c55e','#8b5cf6','#ec4899','#3b82f6','#14b8a6'];
-  let h = 0; for (const c of uid) h = (h*31 + c.charCodeAt(0)) | 0;
-  return colors[Math.abs(h) % colors.length];
-};
-const avatarHtml = (uid, name, size='avatar') => {
-  const letter = (name||'?').trim()[0]?.toUpperCase() || '?';
-  return `<div class="${size}" style="background:${avatarColor(uid)};color:#fff">${escapeHtml(letter)}</div>`;
-};
-const toast = (msg, type='info', duration=2800) => {
-  const el = document.createElement('div');
-  el.className = `toast ${type}`;
-  el.textContent = msg;
-  $('#toast-root').appendChild(el);
-  setTimeout(() => { el.style.opacity='0'; el.style.transform='translateY(10px)'; el.style.transition='all .2s'; setTimeout(()=>el.remove(),250); }, duration);
-};
-const openModal = (html) => {
-  const wrap = document.createElement('div');
-  wrap.className = 'modal-backdrop';
-  wrap.innerHTML = `<div class="modal">${html}</div>`;
-  $('#modal-root').appendChild(wrap);
-  wrap.addEventListener('click', e => { if (e.target === wrap) closeModal(); });
-  wrap.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeModal));
-  return wrap;
-};
-const closeModal = () => { const r = $('#modal-root'); if (r.lastChild) r.lastChild.remove(); };
-const confirmDialog = (title, message) => new Promise(resolve => {
-  const wrap = openModal(`
-    <h2>${escapeHtml(title)}</h2><p class="modal-sub">${escapeHtml(message)}</p>
-    <div class="modal-actions">
-      <button class="btn btn-secondary" data-close>Cancel</button>
-      <button class="btn btn-primary" data-ok>Confirm</button>
-    </div>`);
-  wrap.querySelector('[data-ok]').addEventListener('click', () => { closeModal(); resolve(true); });
-});
-const trackUnsub = (fn) => { if (typeof fn === 'function') state.unsubs.push(fn); };
-const clearListeners = () => { state.unsubs.forEach(fn => { try{ fn(); }catch(_){} }); state.unsubs = []; };
-const callFn = async (name, data) => {
-  try {
-    const res = await httpsCallable(fns, name)(data);
-    return res.data;
-  } catch (e) {
-    const msg = (e?.message || '').replace('internal','').trim() || 'Backend error';
-    toast('Backend: ' + msg, 'error', 4000);
-    throw e;
-  }
-};
+            <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+              <button class="btn btn-ghost btn-sm" id="btn-roast-force-advance">Check Phase / Advance Timer</button>
+            </div>
+          </div>
+        </div>
+      </section>
 
-/* ============================================================
-   ROBUST AUTH BOOTSTRAP
-   ============================================================ */
-const splashEl = $('#splash');
-const bootStatusEl = $('#boot-status');
-const bootErrorEl = $('#boot-error');
-const bootErrTitle = $('#boot-error-title');
-const bootErrMsg = $('#boot-error-msg');
-const bootErrCode = $('#boot-error-code');
-const splashSpinner = $('#splash-spinner');
+      <!-- HIGHER OR LOWER VIEW -->
+      <section id="view-higherlower" class="view-section">
+        <div id="hl-lobby-container" class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Higher or Lower — 1v1 Lobby</h2>
+              <p class="card-subtitle">Both players lock a secret number (1–100) stored securely on the server.</p>
+            </div>
+          </div>
+          <div class="player-list" id="hl-lobby-players">
+            <div class="empty-state">Loading available players...</div>
+          </div>
+        </div>
 
-let authRetried = false;
+        <div id="hl-match-container" class="hl-arena stack" style="display:none;">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <span class="game-card-badge badge-cyan" id="hl-phase-label">SECRET SETUP</span>
+                <h2 class="card-title" style="margin-top:6px;" id="hl-versus-title">Match</h2>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="btn-hl-leave">Leave</button>
+            </div>
 
-function setBootStatus(msg) { bootStatusEl.textContent = msg; }
-function hideSplash() { splashEl.style.opacity = '0'; setTimeout(() => splashEl.remove(), 350); }
+            <!-- Secret Setup Phase -->
+            <div id="hl-setup-box">
+              <p class="card-subtitle" style="margin-bottom:12px;">Choose your secret number between <strong>1 and 100</strong>. Your opponent cannot read it.</p>
+              <form id="hl-secret-form" class="chat-composer">
+                <input type="number" id="hl-secret-input" class="input mono" min="1" max="100" placeholder="1 - 100" required />
+                <button type="submit" class="btn btn-cyan" id="hl-lock-btn">Lock Secret</button>
+              </form>
+              <p id="hl-lock-status" class="card-subtitle" style="margin-top:10px;"></p>
+            </div>
 
-function showAuthError(title, message, code) {
-  splashSpinner.style.display = 'none';
-  bootStatusEl.style.display = 'none';
-  bootErrorEl.classList.remove('hidden');
-  bootErrTitle.textContent = title;
-  bootErrMsg.textContent = message;
-  bootErrCode.textContent = code ? `Code: ${code}` : '';
-}
+            <!-- Active Guessing Phase -->
+            <div id="hl-play-box" style="display:none;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <span class="pill-status" id="hl-turn-indicator">Turn</span>
+                <span class="card-subtitle mono" id="hl-my-secret-reminder">Your Secret: Locked</span>
+              </div>
 
-function classifyAuthError(err) {
-  const code = err?.code || '';
-  const map = {
-    'auth/operation-not-allowed': {
-      t: 'Anonymous sign-in is disabled',
-      m: 'Enable it: Firebase Console → Authentication → Sign-in method → Anonymous → Enable. Wait 60 seconds, then click Retry.'
-    },
-    'auth/admin-restricted-operation': {
-      t: 'Anonymous sign-in is restricted',
-      m: 'Firebase Console → Authentication → Sign-in method → Anonymous → Enable. Also check Identity Platform settings if enabled.'
-    },
-    'auth/api-key-not-valid.-please-pass-a-valid-api-key.': {
-      t: 'Invalid API key',
-      m: 'Your API key is blocked or restricted. Fix in Google Cloud Console → APIs & Services → Credentials → API key → set Application restrictions to "None" or add identitytoolkit.googleapis.com to allowed APIs.'
-    },
-    'auth/invalid-api-key': {
-      t: 'Invalid API key',
-      m: 'The apiKey in firebaseConfig does not match your project. Re-copy from Firebase Console → Project settings → Web apps.'
-    },
-    'auth/unauthorized-domain': {
-      t: 'Domain not authorized',
-      m: `Add "${location.hostname}" to Firebase Console → Authentication → Settings → Authorized domains. Then click Retry.`
-    },
-    'auth/network-request-failed': {
-      t: 'Network / offline',
-      m: 'Your browser cannot reach Firebase. Check internet, disable VPN, and confirm you are NOT opening via file:// — use http://localhost:8000 or Firebase Hosting.'
-    },
-    'auth/too-many-requests': {
-      t: 'Too many attempts',
-      m: 'Wait 1–2 minutes and retry.'
-    },
-    'auth/internal-error': {
-      t: 'Firebase internal error',
-      m: 'Often means Anonymous auth is not fully enabled. Toggle it off/on in the console, wait 30s, retry.'
-    }
-  };
-  return map[code] || {
-    t: 'Auth failed',
-    m: err?.message || 'Unknown error. Click "Show diagnostics" and check the browser console for details.'
-  };
-}
+              <form id="hl-guess-form" class="chat-composer" style="margin-bottom:14px;">
+                <input type="number" id="hl-guess-input" class="input mono" min="1" max="100" placeholder="Guess opponent's number (1-100)" required />
+                <button type="submit" class="btn btn-primary" id="hl-guess-btn">Guess</button>
+              </form>
 
-function runDiagnostics() {
-  const cfg = firebaseConfig;
-  const masked = cfg.apiKey ? cfg.apiKey.slice(0,8) + '…' + cfg.apiKey.slice(-4) : '(missing)';
-  return [
-    `Protocol: ${location.protocol}`,
-    `Host:     ${location.hostname || '(none)'}`,
-    `Origin:   ${location.origin || '(none)'}`,
-    `Online:   ${navigator.onLine}`,
-    `Project:  ${cfg.projectId}`,
-    `API key:  ${masked}`,
-    `Auth DOM: ${cfg.authDomain}`,
-    `Auth UID: ${auth.currentUser?.uid || '(none)'}`,
-    location.protocol === 'file:'
-      ? '⚠ file:// will NEVER work. Serve over http://localhost.'
-      : 'Protocol OK',
-    (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-      ? 'ℹ localhost: Firebase treats this as authorized by default.'
-      : (location.hostname.endsWith('.web.app') || location.hostname.endsWith('.firebaseapp.com'))
-        ? 'Firebase Hosting domain: auto-authorized.'
-        : `Custom domain "${location.hostname}" — must be added to Authorized domains.`
-  ].join('\n');
-}
+              <div class="guess-history" id="hl-guess-history"></div>
+            </div>
 
-async function attemptAnonymousSignIn() {
-  splashEl.classList.remove('hidden');
-  splashEl.style.opacity = '1';
-  if (authRetried) bootErrorEl.classList.add('hidden');
-  splashSpinner.style.display = 'block';
-  bootStatusEl.style.display = 'block';
+            <!-- Game Over -->
+            <div id="hl-gameover-box" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--border-subtle);">
+              <h3 class="card-title" id="hl-winner-heading">Winner!</h3>
+              <p class="card-subtitle" id="hl-revealed-secrets" style="margin:6px 0 12px;"></p>
+              <div style="display:flex;gap:10px;">
+                <button class="btn btn-cyan" id="btn-hl-rematch">Rematch</button>
+                <button class="btn btn-secondary" id="btn-hl-back-lobby">Back to Lobby</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-  if (location.protocol === 'file:') {
-    showAuthError(
-      'File protocol not supported',
-      'Firebase Auth cannot run from file://. Serve the folder over HTTP:',
-      'Run: python3 -m http.server 8000   →   open http://localhost:8000'
-    );
-    return;
-  }
-  if (!navigator.onLine) {
-    showAuthError('You are offline', 'Reconnect to the internet and click Retry.', 'navigator.onLine = false');
-    return;
-  }
+      <!-- LEADERBOARD & HISTORY VIEW -->
+      <section id="view-leaderboard" class="view-section">
+        <div class="stack">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Squad Leaderboard</h2>
+                <p class="card-subtitle">Real-time standings • Server-validated wins only</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Total Wins</th>
+                    <th>Bingo</th>
+                    <th>Roast</th>
+                    <th>Hi/Lo</th>
+                    <th>Played</th>
+                    <th>Win Rate</th>
+                    <th>Badge</th>
+                  </tr>
+                </thead>
+                <tbody id="leaderboard-tbody">
+                  <tr><td colspan="9" class="empty-state">Loading rankings...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
 
-  setBootStatus('Signing you in…');
-  try {
-    const cred = await signInAnonymously(auth);
-    setBootStatus('Signed in. Loading profile…');
-    // onAuthStateChanged will handle the rest
-    await handleUser(cred.user);
-  } catch (err) {
-    console.error('[FriendsArena auth]', err.code, err.message, err);
-    const { t, m } = classifyAuthError(err);
-    showAuthError(t, m, err.code || 'unknown');
-  }
-}
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Match History</h2>
+                <p class="card-subtitle">Completed matches across all arenas</p>
+              </div>
+            </div>
+            <div class="player-list" id="full-history-list">
+              <div class="empty-state">No matches recorded yet.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
 
-$('#boot-retry').addEventListener('click', () => {
-  authRetried = true;
-  bootErrorEl.classList.add('hidden');
-  attemptAnonymousSignIn();
-});
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="mobile-nav" aria-label="Mobile Bottom Navigation">
+      <button class="mobile-nav-btn active" data-view="home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="mobile-nav-btn" data-view="bingo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Bingo</span>
+      </button>
+      <button class="mobile-nav-btn" data-view="roast">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c.5 3.5-1.5 5.5-1.5 5.5S13 8 14 6c2 2.5 2 6.5 0 9a6 6 0 1 1-8-8c0 2 1 3.5 1 3.5S6.5 6 12 2z"/></svg>
+        <span>Roast</span>
+      </button>
+      <button class="mobile-nav-btn" data-view="higherlower">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+        <span>Hi/Lo</span>
+      </button>
+      <button class="mobile-nav-btn" data-view="leaderboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Ranks</span>
+      </button>
+    </nav>
+  </div>
 
-$('#boot-diag').addEventListener('click', () => {
-  openModal(`
-    <h2>Firebase Diagnostics</h2>
-    <p class="modal-sub">Copy this if you need help.</p>
-    <pre style="background:#000;color:#25F4EE;padding:12px;border-radius:8px;font-size:11px;overflow:auto;max-height:340px;white-space:pre-wrap;word-break:break-all">${escapeHtml(runDiagnostics())}</pre>
-    <div class="modal-actions">
-      <button class="btn btn-secondary" data-close>Close</button>
-      <button class="btn btn-primary" id="copy-diag">Copy</button>
+  <!-- Onboarding / Edit Profile Modal -->
+  <div id="modal-profile" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-card">
+      <h2 id="profile-modal-title" style="font-size:20px;font-weight:800;margin-bottom:6px;">Enter Friends Arena</h2>
+      <p class="card-subtitle" style="margin-bottom:16px;">Choose your display name for the squad. Your avatar updates automatically.</p>
+      <form id="profile-form" class="stack">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="avatar lg" id="profile-preview-avatar">A</div>
+          <input type="text" id="profile-name-input" class="input" placeholder="Your display name" minlength="2" maxlength="20" required />
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-profile" style="display:none;">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-profile">Save Profile</button>
+        </div>
+      </form>
     </div>
-  `).querySelector('#copy-diag').addEventListener('click', () => {
-    navigator.clipboard?.writeText(runDiagnostics());
-    toast('Copied', 'success');
-  });
-});
+  </div>
 
-/* ---------------- Auth lifecycle ---------------- */
-onAuthStateChanged(auth, async (user) => {
-  if (!user) {
-    // Trigger the initial anonymous sign-in if not already tried
-    if (!authRetried) attemptAnonymousSignIn();
-    return;
-  }
-  state.uid = user.uid;
-  await handleUser(user);
-});
+  <!-- Notifications Drawer Modal -->
+  <div id="modal-notifications" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Notifications">
+    <div class="modal-card">
+      <div class="card-header">
+        <h2 class="card-title">Notifications & Invites</h2>
+        <button class="btn btn-ghost btn-sm" id="btn-close-notifs">Close</button>
+      </div>
+      <div id="notifications-list" class="player-list">
+        <div class="empty-state">No notifications yet.</div>
+      </div>
+    </div>
+  </div>
 
-async function handleUser(user) {
-  try {
-    setBootStatus('Loading profile…');
-    const userSnap = await getDoc(doc(db, 'users', user.uid));
-    if (!userSnap.exists()) {
-      // Show onboarding
-      hideSplash();
-      $('#onboarding').classList.remove('hidden');
-      const btn = $('#onboard-submit');
-      const input = $('#onboard-name');
-      // Prevent double listeners
-      btn.onclick = handleOnboarding;
-      input.onkeydown = (e) => { if (e.key === 'Enter') handleOnboarding(); };
-      return;
+  <!-- Match Detail Modal -->
+  <div id="modal-match-detail" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Match Details">
+    <div class="modal-card">
+      <div class="card-header">
+        <h2 class="card-title" id="detail-modal-title">Match Summary</h2>
+        <button class="btn btn-ghost btn-sm" id="btn-close-detail">Close</button>
+      </div>
+      <div id="detail-modal-body" class="stack"></div>
+    </div>
+  </div>
+
+  <!-- Firebase ES Module Implementation -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      addDoc,
+      query,
+      where,
+      orderBy,
+      limit,
+      onSnapshot,
+      serverTimestamp,
+      Timestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      onValue,
+      onDisconnect,
+      serverTimestamp as rtdbTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+    import {
+      getFunctions,
+      httpsCallable
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-functions.js";
+
+    // Provided Firebase Configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyCayGcfnpCAGNDph3YTyEA9_KDdD2C5Fg0",
+      authDomain: "my-tiktok-cbd6f.firebaseapp.com",
+      databaseURL: "https://my-tiktok-cbd6f-default-rtdb.firebaseio.com",
+      projectId: "my-tiktok-cbd6f",
+      storageBucket: "my-tiktok-cbd6f.firebasestorage.app",
+      messagingSenderId: "964441294320",
+      appId: "1:964441294320:web:4c8da74a0cee8ed2644935"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const rtdb = getDatabase(app);
+    const functions = getFunctions(app);
+
+    // Cloud Function Callables (Trusted Backend)
+    const fnCreateInvitation = httpsCallable(functions, "createInvitation");
+    const fnRespondInvitation = httpsCallable(functions, "respondInvitation");
+    const fnBingoCallNumber = httpsCallable(functions, "bingoCallNumber");
+    const fnBingoRequestRematch = httpsCallable(functions, "bingoRequestRematch");
+    const fnRoastToggleReady = httpsCallable(functions, "roastToggleReady");
+    const fnRoastSendMessage = httpsCallable(functions, "roastSendMessage");
+    const fnRoastToggleReaction = httpsCallable(functions, "roastToggleReaction");
+    const fnRoastCastVote = httpsCallable(functions, "roastCastVote");
+    const fnRoastAdvanceState = httpsCallable(functions, "roastAdvanceState");
+    const fnHlSubmitSecret = httpsCallable(functions, "hlSubmitSecret");
+    const fnHlSubmitGuess = httpsCallable(functions, "hlSubmitGuess");
+    const fnHlRequestRematch = httpsCallable(functions, "hlRequestRematch");
+    const fnReportMessage = httpsCallable(functions, "reportMessage");
+
+    // Application State
+    const state = {
+      user: null,
+      profile: null,
+      members: {},
+      presence: {},
+      activeView: "home",
+      activeBingoRoomId: null,
+      activeHlRoomId: null,
+      lastChatSentAt: 0,
+      roastTimerInterval: null,
+      unsubs: {
+        global: [],
+        bingoRoom: null,
+        bingoPrivate: null,
+        hlRoom: null,
+        roastRoom: null,
+        roastMessages: null,
+        roastComments: null
+      }
+    };
+
+    // DOM Helper
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHTML(str = "") {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[m]));
     }
-    state.profile = { uid: user.uid, ...userSnap.data() };
-    $('#onboarding').classList.add('hidden');
-    await bootstrapApp();
-    hideSplash();
-  } catch (err) {
-    console.error('[FriendsArena profile]', err);
-    // Firestore error — could be rules, or Firestore not initialized
-    if (err?.code === 'permission-denied') {
-      showAuthError(
-        'Firestore permission denied',
-        'Your Firestore rules are blocking reads on /users. Deploy the rules from Section C of the guide, or temporarily set Firestore to test mode.',
-        err.code
-      );
-    } else if (err?.code === 'unavailable' || err?.message?.includes('offline')) {
-      showAuthError('Firestore unavailable', 'Check that Firestore is created for this project and you are online.', err.code || 'unavailable');
-    } else {
-      showAuthError('Profile load failed', err.message || 'Unknown error while reading /users/' + user.uid, err.code || 'unknown');
+
+    function showToast(message, type = "info") {
+      const container = $("toast-container");
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        setTimeout(() => el.remove(), 220);
+      }, 3800);
     }
-  }
-}
 
-async function handleOnboarding() {
-  const name = ($('#onboard-name').value || '').trim();
-  if (!name) { toast('Enter a name', 'error'); return; }
-  if (name.length > 20) { toast('Max 20 characters', 'error'); return; }
-  try {
-    await setDoc(doc(db, 'users', state.uid), {
-      displayName: name,
-      createdAt: serverTimestamp(),
-      wins: 0, losses: 0, gamesPlayed: 0,
-      bingoWins: 0, roastWins: 0, hlWins: 0,
-      achievements: []
+    function formatTime(ts) {
+      if (!ts) return "Just now";
+      const date = ts.toDate ? ts.toDate() : new Date(ts);
+      return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function getPlayerStatus(uid) {
+      const p = state.presence[uid];
+      const m = state.members[uid];
+      if (!p || p.state !== "online") return "offline";
+      if (m?.status === "in-match") return "in-match";
+      if (m?.status === "busy") return "busy";
+      return "online";
+    }
+
+    // Offline / Online Browser Listeners
+    window.addEventListener("offline", () => document.body.classList.add("is-offline"));
+    window.addEventListener("online", () => {
+      document.body.classList.remove("is-offline");
+      showToast("Back online", "success");
     });
-    await setDoc(doc(db, 'leaderboard', state.uid), {
-      displayName: name, wins: 0, losses: 0, gamesPlayed: 0,
-      bingoWins: 0, roastWins: 0, hlWins: 0, winRate: 0,
-      updatedAt: serverTimestamp()
+
+    // Navigation & Listener Cleanup
+    function switchView(viewName) {
+      state.activeView = viewName;
+      document.querySelectorAll(".view-section").forEach((el) => el.classList.remove("active"));
+      const target = $(`view-${viewName}`);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-tab, .mobile-nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
+      });
+
+      // Clean up view-specific listeners when leaving their views
+      if (viewName !== "roast") {
+        cleanupRoastListeners();
+      } else {
+        initRoastRoomListener();
+      }
+
+      if (viewName === "bingo") renderBingoLobby();
+      if (viewName === "higherlower") renderHlLobby();
+    }
+
+    document.querySelectorAll("[data-view]").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
-    state.profile = { uid: state.uid, displayName: name };
-    $('#onboarding').classList.add('hidden');
-    await bootstrapApp();
-    hideSplash();
-  } catch (err) {
-    console.error(err);
-    toast('Save failed: ' + (err.message||err.code), 'error', 5000);
-  }
-}
 
-/* ============================================================
-   APP BOOTSTRAP
-   ============================================================ */
-let appBootstrapped = false;
-async function bootstrapApp() {
-  if (appBootstrapped) return;
-  appBootstrapped = true;
-  $('#app').classList.remove('hidden');
-  updateHeaderAvatar();
-  setupPresence();
-  setupInvitationListener();
-  setupNotificationListener();
-  setupGlobalNav();
-  setupProfileButton();
-  setupOnlineCount();
-  setupChatComposer();
-  setupNetStatus();
-  navigateTo('home');
-}
+    document.querySelectorAll("[data-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.jump));
+    });
 
-function updateHeaderAvatar() {
-  const a = $('#header-avatar');
-  if (!state.profile) return;
-  a.textContent = (state.profile.displayName||'?')[0].toUpperCase();
-  a.style.background = avatarColor(state.uid);
-}
+    $("nav-brand-home").addEventListener("click", () => switchView("home"));
 
-/* ---------------- Presence ---------------- */
-function setupPresence() {
-  const statusRef = rref(rtdb, `status/${state.uid}`);
-  onValue(rref(rtdb, '.info/connected'), (snap) => {
-    if (snap.val() === false) return;
-    rset(statusRef, { state: state.presence, displayName: state.profile.displayName, lastChanged: rserverTimestamp() })
-      .catch(e => console.warn('presence set', e));
-  });
-  state.presenceRef = statusRef;
-}
-function setPresence(p) {
-  state.presence = p;
-  if (state.presenceRef) rset(state.presenceRef, { state: p, displayName: state.profile.displayName, lastChanged: rserverTimestamp() }).catch(()=>{});
-}
-
-/* ---------------- Online count/list ---------------- */
-function setupOnlineCount() {
-  const unsub = onValue(rref(rtdb, 'status'), (snap) => {
-    const vals = snap.val() || {};
-    const onlineUids = Object.keys(vals).filter(uid => vals[uid].state !== 'offline');
-    $('#online-count').textContent = onlineUids.length;
-    renderOnlineStrip(onlineUids, vals);
-  });
-  trackUnsub(() => unsub());
-}
-
-async function renderOnlineStrip(onlineUids, statusMap) {
-  const strip = $('#online-strip');
-  const sub = $('#online-sub');
-  const others = onlineUids.filter(u => u !== state.uid);
-  if (!others.length) {
-    strip.innerHTML = `<div class="empty-state" style="padding:16px"><div class="msg">Just you right now</div></div>`;
-    sub.textContent = `${onlineUids.length} in arena`;
-    return;
-  }
-  sub.textContent = `${onlineUids.length} in arena`;
-  const profiles = await Promise.all(others.map(async uid => {
-    try { const d = await getDoc(doc(db, 'users', uid)); return d.exists() ? { uid, ...d.data() } : null; }
-    catch { return null; }
-  }));
-  strip.innerHTML = profiles.filter(Boolean).map(p => {
-    const status = statusMap[p.uid]?.state || 'online';
-    return `<div class="player-pill">
-      <div style="position:relative">${avatarHtml(p.uid, p.displayName, 'avatar-sm')}<span class="status-dot status-${status}"></span></div>
-      <span class="name">${escapeHtml(p.displayName)}</span>
-    </div>`;
-  }).join('');
-}
-
-/* ---------------- Navigation ---------------- */
-function setupGlobalNav() {
-  document.addEventListener('click', (e) => {
-    const navEl = e.target.closest('[data-nav]');
-    if (navEl) { e.preventDefault(); navigateTo(navEl.dataset.nav); }
-  });
-}
-
-function navigateTo(view) {
-  clearListeners();
-  // Re-attach global listeners that we track individually
-  state.view = view;
-  $$('.view').forEach(v => v.classList.add('hidden'));
-  const el = $('#view-' + view);
-  if (el) el.classList.remove('hidden');
-  $$('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.nav === view));
-  state.currentRoomId = null;
-  state.currentRoomType = null;
-  switch(view) {
-    case 'home': renderHome(); break;
-    case 'bingo': renderBingo(); break;
-    case 'roast': renderRoast(); break;
-    case 'hl': renderHL(); break;
-    case 'leaderboard': renderLeaderboard(); break;
-    case 'history': renderHistory(); break;
-    case 'profile': renderProfile(); break;
-  }
-}
-
-/* ============================================================
-   HOME
-   ============================================================ */
-async function renderHome() {
-  const unsubW = onSnapshot(
-    query(collection(db, 'gameHistory'), orderBy('createdAt','desc'), limit(8)),
-    (snap) => {
-      const strip = $('#winners-strip');
-      if (snap.empty) {
-        strip.innerHTML = `<div class="empty-state" style="padding:16px"><div class="msg">No wins yet — be the first!</div></div>`;
+    // Authentication & Profile Bootstrap
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        try {
+          await signInAnonymously(auth);
+        } catch (err) {
+          showToast("Authentication failed: " + err.message, "error");
+        }
         return;
       }
-      strip.innerHTML = snap.docs.map(d => {
-        const g = d.data();
-        const icon = { bingo:'🎯', roast:'🔥', hl:'🔢' }[g.gameType] || '🏆';
-        return `<div class="winner-chip">
-          <div class="game">${icon} ${escapeHtml(g.gameType)}</div>
-          <div class="who">${escapeHtml(g.winnerName||'Unknown')}</div>
-          <div class="when">${formatTime(g.createdAt)}</div>
-        </div>`;
-      }).join('');
-    }
-  );
-  trackUnsub(unsubW);
 
-  const unsubL = onSnapshot(
-    query(collection(db, 'leaderboard'), orderBy('wins','desc'), limit(5)),
-    (snap) => {
-      const el = $('#home-leaderboard');
-      if (snap.empty) { el.innerHTML = `<div class="empty-state"><div class="msg">No players ranked yet</div></div>`; return; }
-      el.innerHTML = snap.docs.map((d,i) => {
-        const p = d.data();
-        return `<div class="leader-row ${i<3?'top':''}">
-          <div class="leader-rank ${i<3?`rank-${i+1}`:''}">${i+1}</div>
-          ${avatarHtml(d.id, p.displayName, 'avatar-sm')}
-          <div class="grow fw-700 text-sm">${escapeHtml(p.displayName||'Player')}</div>
-          <div class="leader-stats"><b class="text-pink">${p.wins||0}</b> wins</div>
-        </div>`;
-      }).join('');
-    }
-  );
-  trackUnsub(unsubL);
+      state.user = user;
+      const memberRef = doc(db, "groupMembers", user.uid);
+      const snap = await getDoc(memberRef);
 
-  mountChat();
-}
-
-function mountChat() {
-  const msgBox = $('#chat-messages');
-  if (!msgBox) return;
-  const unsub = onSnapshot(
-    query(collection(db, 'groupMessages'), orderBy('createdAt','desc'), limit(80)),
-    (snap) => {
-      const msgs = snap.docs.map(d => ({ id:d.id, ...d.data() })).reverse();
-      msgBox.innerHTML = msgs.map(renderChatMsg).join('') ||
-        `<div class="empty-state" style="padding:20px"><div class="msg">Say hi to your friends 👋</div></div>`;
-      msgBox.scrollTop = msgBox.scrollHeight;
-    },
-    (err) => { msgBox.innerHTML = `<div class="empty-state"><div class="msg">Chat error: ${escapeHtml(err.message)}</div></div>`; }
-  );
-  trackUnsub(unsub);
-  // Report handling — bind once globally
-  if (!window.__chatReportBound) {
-    window.__chatReportBound = true;
-    document.addEventListener('click', async (e) => {
-      const rid = e.target.dataset?.reportMsg;
-      if (!rid) return;
-      const ok = await confirmDialog('Report message?', 'Flag this message for review.');
-      if (ok) {
-        try {
-          await updateDoc(doc(db, 'groupMessages', rid), { reported: true, reportedBy: state.uid, reportedAt: serverTimestamp() });
-          toast('Reported', 'success');
-        } catch(err) { toast('Failed: ' + err.message, 'error'); }
+      if (snap.exists()) {
+        state.profile = snap.data();
+        applyProfileUI();
+        startSession();
+      } else {
+        openProfileModal(true);
       }
     });
-  }
-}
 
-function renderChatMsg(m) {
-  const self = m.uid === state.uid;
-  return `<div class="chat-msg ${self ? 'self' : ''}">
-    ${avatarHtml(m.uid, m.displayName, 'avatar-sm')}
-    <div>
-      <div class="chat-bubble">${escapeHtml(m.text)}</div>
-      <div class="chat-meta">
-        <span>${escapeHtml(m.displayName||'')}</span><span>·</span><span>${formatTime(m.createdAt)}</span>
-        ${!self ? `<button class="chat-report" data-report-msg="${m.id}">report</button>` : ''}
-      </div>
-    </div>
-  </div>`;
-}
+    function openProfileModal(isFirstVisit = false) {
+      $("profile-modal-title").textContent = isFirstVisit ? "Welcome to Friends Arena" : "Edit Display Name";
+      $("btn-cancel-profile").style.display = isFirstVisit ? "none" : "inline-flex";
+      const currentName = state.profile?.displayName || localStorage.getItem("fa_displayName") || "";
+      $("profile-name-input").value = currentName;
+      $("profile-preview-avatar").textContent = (currentName.trim()[0] || "A").toUpperCase();
+      $("modal-profile").classList.add("open");
+    }
 
-function setupChatComposer() {
-  const input = $('#chat-input'), btn = $('#chat-send');
-  if (!input || !btn || btn.dataset.bound) return;
-  btn.dataset.bound = '1';
-  const send = async () => {
-    const text = input.value.trim();
-    if (!text) return;
-    if (Date.now() - state.lastChatAt < 2000) { toast('Slow down a little', 'info', 1500); return; }
-    if (text.length > 500) { toast('Message too long', 'error'); return; }
-    try {
+    $("profile-name-input").addEventListener("input", (e) => {
+      const val = e.target.value.trim();
+      $("profile-preview-avatar").textContent = (val[0] || "?").toUpperCase();
+    });
+
+    $("btn-open-profile").addEventListener("click", () => openProfileModal(false));
+    $("btn-cancel-profile").addEventListener("click", () => $("modal-profile").classList.remove("open"));
+
+    $("profile-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const rawName = $("profile-name-input").value.trim();
+      if (rawName.length < 2 || rawName.length > 20) {
+        showToast("Display name must be 2–20 characters.", "error");
+        return;
+      }
+
+      const btn = $("btn-save-profile");
       btn.disabled = true;
-      await addDoc(collection(db, 'groupMessages'), {
-        uid: state.uid, displayName: state.profile.displayName, text, createdAt: serverTimestamp()
-      });
-      state.lastChatAt = Date.now();
-      input.value = ''; input.style.height = 'auto';
-    } catch (e) { toast('Send failed: ' + e.message, 'error'); }
-    finally { btn.disabled = false; }
-  };
-  btn.addEventListener('click', send);
-  input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
-  input.addEventListener('input', () => { input.style.height='auto'; input.style.height = Math.min(input.scrollHeight, 100) + 'px'; });
-}
 
-/* ============================================================
-   INVITATIONS
-   ============================================================ */
-function setupInvitationListener() {
-  const unsub = onSnapshot(
-    query(collection(db, 'invitations'), where('to','==',state.uid), where('status','==','pending')),
-    (snap) => {
-      snap.docs.forEach(d => {
-        const inv = { id: d.id, ...d.data() };
-        if (document.querySelector(`[data-invite-modal="${inv.id}"]`)) return;
-        openInviteModal(inv);
-      });
-    }
-  );
-  trackUnsub(unsub);
-}
-
-function openInviteModal(inv) {
-  const wrap = openModal(`
-    <div data-invite-modal="${inv.id}">
-      <h2>🎮 ${inv.gameType === 'bingo' ? 'Bingo' : 'Higher/Lower'} Challenge</h2>
-      <p class="modal-sub"><b>${escapeHtml(inv.fromName)}</b> invited you to play.</p>
-      <div class="modal-actions">
-        <button class="btn btn-secondary" data-decline>Decline</button>
-        <button class="btn btn-primary" data-accept>Accept</button>
-      </div>
-    </div>`);
-  wrap.querySelector('[data-accept]').addEventListener('click', async () => {
-    try {
-      await callFn('acceptInvitation', { invitationId: inv.id });
-      closeModal();
-      toast('Accepted — entering match', 'success');
-      if (inv.gameType === 'bingo') navigateTo('bingo'); else navigateTo('hl');
-    } catch(e){}
-  });
-  wrap.querySelector('[data-decline]').addEventListener('click', async () => {
-    try { await callFn('declineInvitation', { invitationId: inv.id }); closeModal(); toast('Declined','info'); } catch(e){}
-  });
-}
-
-async function sendInvitation(toUid, gameType) {
-  try { await callFn('sendInvitation', { toUid, gameType }); toast('Invitation sent','success'); } catch(e){}
-}
-
-/* ============================================================
-   NOTIFICATIONS
-   ============================================================ */
-function setupNotificationListener() {
-  const unsub = onSnapshot(
-    query(collection(db, 'notifications', state.uid, 'items'), orderBy('createdAt','desc'), limit(30)),
-    (snap) => {
-      state.notifications = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      const unread = state.notifications.filter(i => !i.read).length;
-      const badge = $('#notif-badge');
-      badge.textContent = unread;
-      badge.classList.toggle('hidden', unread === 0);
-    }
-  );
-  trackUnsub(unsub);
-
-  const btn = $('#notif-btn');
-  if (btn.dataset.bound) return;
-  btn.dataset.bound = '1';
-  btn.addEventListener('click', () => {
-    openModal(`
-      <h2>Notifications</h2>
-      <p class="modal-sub">Recent activity</p>
-      <div style="max-height:60vh;overflow-y:auto">
-        ${state.notifications.length === 0
-          ? '<div class="empty-state"><div class="msg">All caught up</div></div>'
-          : state.notifications.map(n => `
-            <div class="notif-item ${n.read?'read':''}">
-              <div>${escapeHtml(n.text)}</div>
-              <div class="time">${formatTime(n.createdAt)}</div>
-            </div>`).join('')}
-      </div>
-      <div class="modal-actions">
-        <button class="btn btn-secondary" data-close>Close</button>
-        <button class="btn btn-primary" id="mark-all-read">Mark all read</button>
-      </div>
-    `).querySelector('#mark-all-read').addEventListener('click', async () => {
-      const unread = state.notifications.filter(n => !n.read);
-      await Promise.all(unread.map(n => updateDoc(doc(db, 'notifications', state.uid, 'items', n.id), { read: true })));
-      closeModal(); toast('Marked read','success');
-    });
-  });
-}
-
-/* ============================================================
-   PROFILE
-   ============================================================ */
-function setupProfileButton() {
-  const btn = $('#profile-btn');
-  if (btn.dataset.bound) return;
-  btn.dataset.bound = '1';
-  btn.addEventListener('click', () => navigateTo('profile'));
-}
-
-async function renderProfile() {
-  const p = state.profile;
-  const wins = p.wins||0, losses = p.losses||0, games = wins+losses;
-  const rate = games ? Math.round((wins/games)*100) : 0;
-  $('#profile-content').innerHTML = `
-    <div class="card" style="text-align:center;padding:28px 20px">
-      <div style="display:flex;justify-content:center;margin-bottom:12px">${avatarHtml(state.uid, p.displayName, 'avatar-xl')}</div>
-      <div style="font-size:20px;font-weight:800">${escapeHtml(p.displayName)}</div>
-      <div class="text-sm text-muted">Member since ${formatTime(p.createdAt)}</div>
-      <button class="btn btn-secondary btn-sm mt-4" id="edit-name-btn">Edit name</button>
-    </div>
-    <div class="card mt-4">
-      <div class="card-title">Stats</div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center">
-        <div><div style="font-size:22px;font-weight:900;color:var(--pink)">${wins}</div><div class="text-xs text-muted">Wins</div></div>
-        <div><div style="font-size:22px;font-weight:900">${losses}</div><div class="text-xs text-muted">Losses</div></div>
-        <div><div style="font-size:22px;font-weight:900">${rate}%</div><div class="text-xs text-muted">Win rate</div></div>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;margin-top:16px">
-        <div><div style="font-size:16px;font-weight:700">${p.bingoWins||0}</div><div class="text-xs text-muted">🎯 Bingo</div></div>
-        <div><div style="font-size:16px;font-weight:700">${p.roastWins||0}</div><div class="text-xs text-muted">🔥 Roast</div></div>
-        <div><div style="font-size:16px;font-weight:700">${p.hlWins||0}</div><div class="text-xs text-muted">🔢 H/L</div></div>
-      </div>
-    </div>
-    <div class="card mt-4">
-      <div class="card-title">Account</div>
-      <button class="btn btn-secondary btn-block mb-2" data-nav="history">View game history</button>
-      <button class="btn btn-ghost btn-block" id="logout-btn">Sign out / new identity</button>
-    </div>
-  `;
-  $('#edit-name-btn').addEventListener('click', editName);
-  $('#logout-btn').addEventListener('click', async () => {
-    const ok = await confirmDialog('Sign out?', 'You will lose this anonymous identity permanently.');
-    if (ok) { clearListeners(); await signOut(auth); location.reload(); }
-  });
-}
-
-async function editName() {
-  const wrap = openModal(`
-    <h2>Change display name</h2>
-    <div class="field"><label>New name</label>
-      <input type="text" id="new-name" maxlength="20" value="${escapeHtml(state.profile.displayName)}" />
-    </div>
-    <div class="modal-actions">
-      <button class="btn btn-secondary" data-close>Cancel</button>
-      <button class="btn btn-primary" id="save-name">Save</button>
-    </div>`);
-  wrap.querySelector('#save-name').addEventListener('click', async () => {
-    const name = wrap.querySelector('#new-name').value.trim();
-    if (!name) return;
-    try {
-      await updateDoc(doc(db, 'users', state.uid), { displayName: name });
-      await updateDoc(doc(db, 'leaderboard', state.uid), { displayName: name });
-      state.profile.displayName = name;
-      updateHeaderAvatar();
-      if (state.presenceRef) rset(state.presenceRef, { state: state.presence, displayName: name, lastChanged: rserverTimestamp() });
-      closeModal(); toast('Name updated','success'); renderProfile();
-    } catch(e) { toast('Failed: ' + e.message, 'error'); }
-  });
-}
-
-/* ============================================================
-   BINGO
-   ============================================================ */
-async function renderBingo() {
-  $('#bingo-room').classList.add('hidden');
-  $('#bingo-lobby').classList.remove('hidden');
-  $('#bingo-mode-label').textContent = '';
-
-  const activeSnap = await getDocs(query(
-    collection(db, 'bingoRooms'),
-    where('status','==','playing'),
-    where('participants','array-contains', state.uid)
-  ));
-  if (!activeSnap.empty) return enterBingoRoom(activeSnap.docs[0].id);
-
-  const lobby = $('#bingo-lobby');
-  lobby.innerHTML = `<div class="loading-state"><div class="spinner"></div></div>`;
-  const unsub = onValue(rref(rtdb, 'status'), async (snap) => {
-    const vals = snap.val() || {};
-    const onlineUids = Object.keys(vals).filter(uid => vals[uid].state !== 'offline' && uid !== state.uid);
-    if (!onlineUids.length) {
-      lobby.innerHTML = `<div class="empty-state"><div class="icon">👥</div><div class="msg">No one else online right now</div></div>`;
-      return;
-    }
-    const rows = await Promise.all(onlineUids.map(async uid => {
-      const d = await getDoc(doc(db, 'users', uid));
-      if (!d.exists()) return null;
-      const p = { uid, ...d.data() };
-      const avail = vals[uid].state === 'online';
-      return `<div class="player-row">
-        ${avatarHtml(uid, p.displayName, 'avatar')}
-        <div class="info"><div class="name">${escapeHtml(p.displayName)}</div><div class="sub">${vals[uid].state}</div></div>
-        <button class="btn btn-primary btn-sm" data-invite="${uid}" ${avail?'':'disabled'}>${avail?'Invite':'Busy'}</button>
-      </div>`;
-    }));
-    lobby.innerHTML = rows.filter(Boolean).join('') || '<div class="empty-state"><div class="msg">No available players</div></div>';
-    lobby.querySelectorAll('[data-invite]').forEach(btn => {
-      btn.addEventListener('click', () => sendInvitation(btn.dataset.invite, 'bingo'));
-    });
-  });
-  trackUnsub(() => unsub());
-
-  const invUnsub = onSnapshot(
-    query(collection(db, 'invitations'), where('from','==',state.uid), where('status','==','accepted'), where('gameType','==','bingo')),
-    (snap) => snap.docs.forEach(d => { if (d.data().roomId) enterBingoRoom(d.data().roomId); })
-  );
-  trackUnsub(invUnsub);
-}
-
-async function enterBingoRoom(roomId) {
-  state.currentRoomId = roomId; state.currentRoomType = 'bingo';
-  $('#bingo-lobby').classList.add('hidden');
-  $('#bingo-room').classList.remove('hidden');
-  setPresence('ingame');
-  const unsub = onSnapshot(doc(db, 'bingoRooms', roomId), (snap) => {
-    if (!snap.exists()) { leaveBingoRoom(); return; }
-    renderBingoRoom(snap.data(), roomId);
-  });
-  trackUnsub(unsub);
-}
-
-function renderBingoRoom(room, roomId) {
-  const isP1 = room.player1.uid === state.uid;
-  const myBoard = isP1 ? room.boards.player1 : room.boards.player2;
-  const oppBoard = isP1 ? room.boards.player2 : room.boards.player1;
-  const myInfo = isP1 ? room.player1 : room.player2;
-  const oppInfo = isP1 ? room.player2 : room.player1;
-  const myTurn = room.turn === state.uid;
-  const modeLabel = room.mode === 'full' ? 'Full Bingo (5 lines)' : 'Single Line';
-  $('#bingo-mode-label').textContent = modeLabel;
-  const calledSet = new Set(room.calledNumbers || []);
-
-  const boardHtml = (board, mine) => `<div class="bingo-board">${
-    board.map(row => row.map(n => `<div class="bingo-cell ${calledSet.has(n)?'marked':''} ${mine?'mine':''}">${n}</div>`).join('')).join('')
-  }</div>`;
-
-  $('#bingo-room').innerHTML = `
-    <div class="row mb-4" style="justify-content:space-between">
-      <div class="turn-indicator ${myTurn?'':'waiting'}">${room.status==='finished'?'Finished':myTurn?'Your turn':'Waiting for '+escapeHtml(oppInfo.displayName)}</div>
-      <button class="btn btn-ghost btn-sm" id="bingo-leave">Leave</button>
-    </div>
-    ${room.status === 'finished' ? `
-      <div class="card mb-4" style="text-align:center;border-color:rgba(254,44,85,.4)">
-        <div style="font-size:36px">🏆</div>
-        <h3 style="font-size:18px;font-weight:800">${room.winner===state.uid?'You win!':escapeHtml(oppInfo.displayName)+' wins'}</h3>
-        <div class="text-sm text-muted mb-4">Mode: ${modeLabel}</div>
-        <div class="modal-actions">
-          <button class="btn btn-secondary" id="bingo-back">Back to lobby</button>
-          <button class="btn btn-primary" id="bingo-rematch">Rematch</button>
-        </div>
-      </div>` : ''}
-    <div class="bingo-layout">
-      <div class="bingo-board-wrap">
-        <div class="bingo-board-head"><span>${escapeHtml(myInfo.displayName)} (you)</span><span class="text-cyan">${room.lines[state.uid]||0} line(s)</span></div>
-        ${boardHtml(myBoard, true)}
-      </div>
-      <div class="bingo-board-wrap">
-        <div class="bingo-board-head"><span>${escapeHtml(oppInfo.displayName)}</span><span class="text-pink">${room.lines[oppInfo.uid]||0} line(s)</span></div>
-        ${boardHtml(oppBoard, false)}
-      </div>
-    </div>
-    <div class="card mt-4">
-      <div class="card-title">Called Numbers (${calledSet.size}/25)</div>
-      <div class="called-numbers">
-        ${Array.from({length:25},(_,i)=>{
-          const n = i+1; const used = calledSet.has(n); const canClick = !used && myTurn && room.status==='playing';
-          return `<button class="called-chip ${used?'used':''}" ${canClick?`data-call="${n}"`:'disabled'}>${n}</button>`;
-        }).join('')}
-      </div>
-    </div>
-  `;
-  if (room.status === 'playing') {
-    $$('#bingo-room [data-call]').forEach(btn => {
-      btn.addEventListener('click', async () => { try { await callFn('bingoCall', { roomId, number: parseInt(btn.dataset.call) }); } catch(e){} });
-    });
-  }
-  $('#bingo-leave')?.addEventListener('click', async () => {
-    const ok = await confirmDialog('Leave match?', 'You will forfeit this game.');
-    if (ok) { try { await callFn('bingoForfeit', { roomId }); } catch(e){} leaveBingoRoom(); }
-  });
-  $('#bingo-back')?.addEventListener('click', leaveBingoRoom);
-  $('#bingo-rematch')?.addEventListener('click', () => sendInvitation(oppInfo.uid, 'bingo'));
-}
-
-function leaveBingoRoom() {
-  state.currentRoomId = null; state.currentRoomType = null;
-  setPresence('online'); clearListeners(); renderBingo();
-}
-
-/* ============================================================
-   HIGHER / LOWER
-   ============================================================ */
-async function renderHL() {
-  $('#hl-lobby').classList.remove('hidden');
-  $('#hl-room').classList.add('hidden');
-  const activeSnap = await getDocs(query(
-    collection(db, 'higherLowerRooms'),
-    where('status','in',['waiting-secrets','playing']),
-    where('participants','array-contains', state.uid)
-  ));
-  if (!activeSnap.empty) return enterHLRoom(activeSnap.docs[0].id);
-
-  const lobby = $('#hl-lobby');
-  lobby.innerHTML = `<div class="loading-state"><div class="spinner"></div></div>`;
-  const unsub = onValue(rref(rtdb, 'status'), async (snap) => {
-    const vals = snap.val() || {};
-    const onlineUids = Object.keys(vals).filter(uid => vals[uid].state !== 'offline' && uid !== state.uid);
-    if (!onlineUids.length) { lobby.innerHTML = `<div class="empty-state"><div class="icon">👥</div><div class="msg">No one else online</div></div>`; return; }
-    const rows = await Promise.all(onlineUids.map(async uid => {
-      const d = await getDoc(doc(db, 'users', uid));
-      if (!d.exists()) return null;
-      const avail = vals[uid].state === 'online';
-      return `<div class="player-row">
-        ${avatarHtml(uid, d.data().displayName, 'avatar')}
-        <div class="info"><div class="name">${escapeHtml(d.data().displayName)}</div><div class="sub">${vals[uid].state}</div></div>
-        <button class="btn btn-primary btn-sm" data-invite="${uid}" ${avail?'':'disabled'}>${avail?'Challenge':'Busy'}</button>
-      </div>`;
-    }));
-    lobby.innerHTML = rows.filter(Boolean).join('');
-    lobby.querySelectorAll('[data-invite]').forEach(btn => btn.addEventListener('click', () => sendInvitation(btn.dataset.invite, 'hl')));
-  });
-  trackUnsub(() => unsub());
-
-  const invUnsub = onSnapshot(
-    query(collection(db, 'invitations'), where('from','==',state.uid), where('status','==','accepted'), where('gameType','==','hl')),
-    (snap) => snap.docs.forEach(d => { if (d.data().roomId) enterHLRoom(d.data().roomId); })
-  );
-  trackUnsub(invUnsub);
-}
-
-async function enterHLRoom(roomId) {
-  state.currentRoomId = roomId; state.currentRoomType = 'hl';
-  $('#hl-lobby').classList.add('hidden');
-  $('#hl-room').classList.remove('hidden');
-  setPresence('ingame');
-  const unsub = onSnapshot(doc(db, 'higherLowerRooms', roomId), (snap) => {
-    if (!snap.exists()) { leaveHLRoom(); return; }
-    renderHLRoom(snap.data(), roomId);
-  });
-  trackUnsub(unsub);
-}
-
-function renderHLRoom(room, roomId) {
-  const isP1 = room.player1.uid === state.uid;
-  const me = isP1 ? room.player1 : room.player2;
-  const opp = isP1 ? room.player2 : room.player1;
-  const myTurn = room.turn === state.uid;
-  const mySecretSet = !!room.secretSubmitted[state.uid];
-  const oppSecretSet = !!room.secretSubmitted[opp.uid];
-  const status = room.status;
-  const guesses = room.guesses || [];
-  const historyHtml = guesses.map(g => {
-    const byName = g.by === state.uid ? 'You' : opp.displayName;
-    const label = g.result === 'higher' ? '↑ HIGHER' : g.result === 'lower' ? '↓ LOWER' : '✓ CORRECT';
-    return `<div class="guess-item"><span>${escapeHtml(byName)} guessed <b>${g.guess}</b></span><span class="result ${g.result}">${label}</span></div>`;
-  }).join('') || '<div class="empty-state" style="padding:12px"><div class="msg">No guesses yet</div></div>';
-
-  $('#hl-room').innerHTML = `
-    <div class="row mb-4" style="justify-content:space-between">
-      <div class="turn-indicator ${myTurn && status==='playing'?'':'waiting'}">
-        ${status==='waiting-secrets'?'Waiting for secrets…':status==='finished'?'Game over':myTurn?'Your turn':'Waiting for '+escapeHtml(opp.displayName)}
-      </div>
-      <button class="btn btn-ghost btn-sm" id="hl-leave">Leave</button>
-    </div>
-    ${status === 'finished' ? `
-      <div class="card mb-4" style="text-align:center;border-color:rgba(254,44,85,.4)">
-        <div style="font-size:36px">🏆</div>
-        <h3 style="font-size:18px;font-weight:800">${room.winner===state.uid?'You win!':escapeHtml(opp.displayName)+' wins'}</h3>
-        <div class="modal-actions">
-          <button class="btn btn-secondary" id="hl-back">Back to lobby</button>
-          <button class="btn btn-primary" id="hl-rematch">Rematch</button>
-        </div>
-      </div>` : ''}
-    <div class="hl-players">
-      <div class="hl-player ${myTurn&&status==='playing'?'turn':''}">
-        ${avatarHtml(me.uid, me.displayName, 'avatar')}
-        <div class="fw-700 mt-2">You</div>
-        <div class="text-xs text-muted">${mySecretSet?'✓ Secret locked':'Secret not set'}</div>
-      </div>
-      <div class="hl-player ${!myTurn&&status==='playing'?'turn':''}">
-        ${avatarHtml(opp.uid, opp.displayName, 'avatar')}
-        <div class="fw-700 mt-2">${escapeHtml(opp.displayName)}</div>
-        <div class="text-xs text-muted">${oppSecretSet?'✓ Secret locked':'Waiting…'}</div>
-      </div>
-    </div>
-    ${status==='waiting-secrets' && !mySecretSet ? `
-      <div class="card">
-        <div class="card-title">Pick your secret number (1-100)</div>
-        <div class="field"><input type="number" id="hl-secret-input" min="1" max="100" placeholder="Your secret number" /></div>
-        <button class="btn btn-primary btn-block" id="hl-secret-submit">Lock in secret</button>
-        <p class="text-xs text-muted mt-2">Your opponent cannot see this.</p>
-      </div>` : ''}
-    ${status==='playing' && myTurn ? `
-      <div class="card mb-4">
-        <div class="card-title">Your guess (opponent's secret)</div>
-        <div class="field"><input type="number" id="hl-guess-input" min="1" max="100" placeholder="Enter 1-100" /></div>
-        <button class="btn btn-primary btn-block" id="hl-guess-submit">Submit guess</button>
-      </div>` : ''}
-    ${status !== 'waiting-secrets' ? `
-      <div class="card"><div class="card-title">Guess history</div><div class="hl-guess-history">${historyHtml}</div></div>` : ''}
-  `;
-  $('#hl-secret-submit')?.addEventListener('click', async () => {
-    const val = parseInt($('#hl-secret-input').value);
-    if (!val || val<1 || val>100) { toast('Enter 1-100','error'); return; }
-    try { await callFn('submitHLSecret', { roomId, value: val }); toast('Secret locked','success'); } catch(e){}
-  });
-  $('#hl-guess-submit')?.addEventListener('click', async () => {
-    const val = parseInt($('#hl-guess-input').value);
-    if (!val || val<1 || val>100) { toast('Enter 1-100','error'); return; }
-    try { await callFn('submitHLGuess', { roomId, guess: val }); } catch(e){}
-  });
-  $('#hl-leave')?.addEventListener('click', async () => {
-    const ok = await confirmDialog('Leave match?', 'You will forfeit.');
-    if (ok) { try { await callFn('hlForfeit', { roomId }); } catch(e){} leaveHLRoom(); }
-  });
-  $('#hl-back')?.addEventListener('click', leaveHLRoom);
-  $('#hl-rematch')?.addEventListener('click', () => sendInvitation(opp.uid, 'hl'));
-}
-
-function leaveHLRoom() {
-  state.currentRoomId = null; state.currentRoomType = null;
-  setPresence('online'); clearListeners(); renderHL();
-}
-
-/* ============================================================
-   ROAST
-   ============================================================ */
-async function renderRoast() {
-  const container = $('#roast-content');
-  container.innerHTML = `<div class="loading-state"><div class="spinner"></div></div>`;
-  const activeSnap = await getDocs(query(collection(db, 'roastRooms'), where('phase','in',['ready','battle','voting']), limit(1)));
-  if (!activeSnap.empty) return enterRoastRoom(activeSnap.docs[0].id);
-
-  const roomsSnap = await getDocs(query(collection(db, 'roastRooms'), where('phase','==','ready'), limit(1)));
-  let roomId;
-  if (roomsSnap.empty) {
-    const ref = await addDoc(collection(db, 'roastRooms'), {
-      phase: 'ready', ready: {}, contestants: [], messages: [], votes: {},
-      createdAt: serverTimestamp(), createdBy: state.uid
-    });
-    roomId = ref.id;
-  } else roomId = roomsSnap.docs[0].id;
-  enterRoastRoom(roomId);
-}
-
-async function enterRoastRoom(roomId) {
-  state.currentRoomId = roomId; state.currentRoomType = 'roast';
-  const unsub = onSnapshot(doc(db, 'roastRooms', roomId), (snap) => {
-    if (!snap.exists()) { renderRoast(); return; }
-    renderRoastRoom(snap.data(), roomId);
-  });
-  trackUnsub(unsub);
-  const unsubM = onSnapshot(
-    query(collection(db, 'roastRooms', roomId, 'messages'), orderBy('createdAt','asc'), limit(200)),
-    (snap) => renderRoastMessages(snap.docs.map(d => ({ id:d.id, ...d.data() })))
-  );
-  trackUnsub(unsubM);
-}
-
-async function renderRoastRoom(room, roomId) {
-  const container = $('#roast-content');
-  const phase = room.phase;
-  const iAmReady = !!room.ready?.[state.uid];
-  const isContestant = (room.contestants||[]).includes(state.uid);
-  $('#roast-phase-label').textContent = phase;
-
-  if (phase === 'ready') {
-    const readyUids = Object.keys(room.ready||{});
-    const profiles = await Promise.all(readyUids.map(async uid => {
-      const d = await getDoc(doc(db, 'users', uid));
-      return d.exists() ? { uid, ...d.data() } : null;
-    }));
-    container.innerHTML = `
-      <div class="card">
-        <div class="card-title">Waiting Room</div>
-        <p class="text-sm text-muted mb-4">Click ready. When all online players are ready, two random contestants get picked.</p>
-        <div style="margin-bottom:12px">
-          ${profiles.filter(Boolean).map(p => `<div class="player-row">${avatarHtml(p.uid,p.displayName,'avatar')}<div class="info"><div class="name">${escapeHtml(p.displayName)}</div></div><span class="text-xs" style="color:var(--success)">READY</span></div>`).join('') || '<div class="text-sm text-muted">No one ready yet</div>'}
-        </div>
-        <button class="btn ${iAmReady?'btn-secondary':'btn-primary'} btn-block btn-lg" id="roast-ready-btn" ${iAmReady?'disabled':''}>${iAmReady?'✓ You are ready':'I am ready'}</button>
-      </div>`;
-    $('#roast-ready-btn').addEventListener('click', async () => { try { await callFn('roastReady', { roomId }); } catch(e){} });
-  } else if (phase === 'battle') {
-    const profiles = await Promise.all((room.contestants||[]).map(async uid => {
-      const d = await getDoc(doc(db, 'users', uid));
-      return d.exists() ? { uid, ...d.data() } : { uid, displayName: '?' };
-    }));
-    const endsAt = room.endsAt?.toDate?.() || new Date(Date.now()+5*60*1000);
-    const remaining = Math.max(0, endsAt - Date.now());
-    const pct = Math.min(100, (remaining/(5*60*1000))*100);
-    container.innerHTML = `
-      <div class="roast-contestants">
-        ${profiles.map(p => `<div class="contestant-card">${avatarHtml(p.uid,p.displayName,'avatar-lg')}<div class="name">${escapeHtml(p.displayName)}</div>${p.uid===state.uid?'<div class="text-xs text-pink">You are roasting</div>':''}</div>`).join('')}
-      </div>
-      <div class="timer-bar"><div class="timer-fill" style="width:${pct}%"></div></div>
-      <div class="roast-countdown" id="roast-countdown">${Math.floor(remaining/1000)}s remaining</div>
-      <div id="roast-messages-feed" class="roast-feed mt-4"></div>
-      ${isContestant ? `
-        <div class="chat-composer">
-          <textarea id="roast-input" rows="1" placeholder="Drop your roast…" maxlength="500"></textarea>
-          <button id="roast-send" class="chat-send"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></button>
-        </div>` : `<div class="card text-sm text-muted">Spectator mode — react with emojis.</div>`}
-    `;
-    const tick = setInterval(() => {
-      const cd = document.getElementById('roast-countdown');
-      if (!cd) { clearInterval(tick); return; }
-      const rem = Math.max(0, endsAt - Date.now());
-      cd.textContent = Math.floor(rem/1000) + 's remaining';
-      const bar = document.querySelector('.timer-fill');
-      if (bar) bar.style.width = Math.min(100,(rem/(5*60*1000))*100)+'%';
-      if (rem <= 0) { clearInterval(tick); callFn('finalizeRoast',{roomId}).catch(()=>{}); }
-    }, 1000);
-    trackUnsub(() => clearInterval(tick));
-
-    if (isContestant) {
-      const input = $('#roast-input');
-      const send = async () => {
-        const text = input.value.trim();
-        if (!text || text.length > 500) return;
-        try {
-          await addDoc(collection(db, 'roastRooms', roomId, 'messages'), {
-            uid: state.uid, displayName: state.profile.displayName, text, createdAt: serverTimestamp(), reactions: {}
-          });
-          input.value = '';
-        } catch(e) { toast('Send failed: ' + e.message, 'error'); }
-      };
-      $('#roast-send').addEventListener('click', send);
-      input.addEventListener('keydown', e => { if (e.key==='Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
-    }
-  } else if (phase === 'voting') {
-    const profiles = await Promise.all((room.contestants||[]).map(async uid => {
-      const d = await getDoc(doc(db, 'users', uid));
-      return d.exists() ? { uid, ...d.data() } : { uid, displayName: '?' };
-    }));
-    const votesSnap = await getDocs(collection(db, 'roastRooms', roomId, 'votes'));
-    const tally = {};
-    votesSnap.docs.forEach(d => { const c = d.data().choice; tally[c] = (tally[c]||0)+1; });
-    const myVote = votesSnap.docs.find(d => d.id === state.uid)?.data()?.choice;
-    const endsAt = room.votingEndsAt?.toDate?.() || new Date(Date.now()+60000);
-    const remaining = Math.max(0, endsAt - Date.now());
-    const tick = setInterval(() => {
-      const cd = document.getElementById('roast-vote-countdown');
-      if (!cd) { clearInterval(tick); return; }
-      const rem = Math.max(0, endsAt - Date.now());
-      cd.textContent = Math.floor(rem/1000) + 's to vote';
-      if (rem <= 0) { clearInterval(tick); callFn('finalizeRoast',{roomId}).catch(()=>{}); }
-    }, 1000);
-    trackUnsub(() => clearInterval(tick));
-    container.innerHTML = `
-      <div class="card" style="text-align:center">
-        <h3 style="font-size:16px;font-weight:800">Vote for the winner</h3>
-        <div class="roast-countdown mt-2" id="roast-vote-countdown">${Math.floor(remaining/1000)}s to vote</div>
-        <div class="roast-contestants mt-4">
-          ${profiles.map(p => `<div class="contestant-card">${avatarHtml(p.uid,p.displayName,'avatar-lg')}<div class="name">${escapeHtml(p.displayName)}</div><div class="score">${tally[p.uid]||0}</div>${isContestant?'':`<button class="btn ${myVote===p.uid?'btn-primary':'btn-secondary'} btn-block mt-2" data-vote="${p.uid}" ${myVote?'disabled':''}>${myVote===p.uid?'✓ Voted':'Vote'}</button>`}</div>`).join('')}
-        </div>
-      </div>`;
-    container.querySelectorAll('[data-vote]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        try { await callFn('castRoastVote', { roomId, choice: btn.dataset.vote }); toast('Vote cast','success'); } catch(e){}
-      });
-    });
-  } else if (phase === 'ended') {
-    container.innerHTML = `
-      <div class="card" style="text-align:center">
-        <div style="font-size:48px">${room.tie?'🤝':'🏆'}</div>
-        <h3 style="font-size:20px;font-weight:800;margin-top:8px">${room.tie?"It's a tie!":escapeHtml(room.winnerName||'—')+' wins the roast!'}</h3>
-        <div class="modal-actions mt-4"><button class="btn btn-primary" id="roast-new-round">New round</button></div>
-      </div>`;
-    $('#roast-new-round').addEventListener('click', async () => { try { await callFn('resetRoastRoom',{roomId}); } catch(e){} });
-  }
-}
-
-function renderRoastMessages(msgs) {
-  const feed = document.getElementById('roast-messages-feed');
-  if (!feed) return;
-  feed.innerHTML = msgs.map(m => `
-    <div class="roast-msg">
-      <div class="author">${escapeHtml(m.displayName||'')}</div>
-      <div class="text">${escapeHtml(m.text)}</div>
-      <div class="roast-reactions">
-        ${['😂','🔥','💀','👏','😭'].map(e => {
-          const count = m.reactions?.[e]||0;
-          const mine = m.reactions?.[`${e}_by_${state.uid}`] ? ' mine' : '';
-          return `<button class="reaction-chip${mine}" data-react="${m.id}" data-emoji="${e}">${e} ${count||''}</button>`;
-        }).join('')}
-      </div>
-    </div>`).join('') || '<div class="empty-state"><div class="msg">No messages yet</div></div>';
-  feed.scrollTop = feed.scrollHeight;
-  feed.querySelectorAll('[data-react]').forEach(btn => {
-    btn.addEventListener('click', async () => {
       try {
-        await runTransaction(db, async tx => {
-          const msgRef = doc(db, 'roastRooms', state.currentRoomId, 'messages', btn.dataset.react);
-          const s = await tx.get(msgRef);
-          if (!s.exists()) return;
-          const data = s.data();
-          const key = `${btn.dataset.emoji}_by_${state.uid}`;
-          if (data.reactions?.[key]) return;
-          const reactions = { ...(data.reactions||{}) };
-          reactions[key] = true;
-          reactions[btn.dataset.emoji] = (reactions[btn.dataset.emoji]||0)+1;
-          tx.update(msgRef, { reactions });
-        });
-      } catch(e) { toast('React failed','error'); }
+        const uid = state.user.uid;
+        const avatarLetter = rawName[0].toUpperCase();
+        const isNew = !state.profile;
+
+        const profilePayload = {
+          uid,
+          displayName: rawName,
+          avatarLetter,
+          status: state.profile?.status || "available",
+          currentActivity: state.profile?.currentActivity || "In Lobby",
+          updatedAt: serverTimestamp()
+        };
+
+        if (isNew) {
+          profilePayload.createdAt = serverTimestamp();
+        }
+
+        await setDoc(doc(db, "users", uid), profilePayload, { merge: true });
+        await setDoc(doc(db, "groupMembers", uid), profilePayload, { merge: true });
+
+        localStorage.setItem("fa_displayName", rawName);
+        state.profile = { ...state.profile, ...profilePayload };
+        applyProfileUI();
+        $("modal-profile").classList.remove("open");
+        showToast(isNew ? "Profile created!" : "Display name updated", "success");
+
+        if (isNew) startSession();
+      } catch (err) {
+        showToast("Could not save profile: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+      }
     });
-  });
-}
 
-/* ============================================================
-   LEADERBOARD / HISTORY
-   ============================================================ */
-async function renderLeaderboard() {
-  const el = $('#leaderboard-list');
-  el.innerHTML = `<div class="loading-state"><div class="spinner"></div></div>`;
-  const unsub = onSnapshot(
-    query(collection(db, 'leaderboard'), orderBy('wins','desc'), limit(100)),
-    (snap) => {
-      if (snap.empty) { el.innerHTML = `<div class="empty-state"><div class="icon">🏆</div><div class="msg">No players ranked yet</div></div>`; return; }
-      el.innerHTML = snap.docs.map((d,i) => {
-        const p = d.data();
-        const wins = p.wins||0, losses = p.losses||0, games = wins+losses;
-        const rate = games ? Math.round((wins/games)*100) : 0;
-        const isMe = d.id === state.uid;
-        return `<div class="leader-row ${i<3?'top':''}" style="${isMe?'border-color:var(--pink)':''}">
-          <div class="leader-rank ${i<3?`rank-${i+1}`:''}">${i+1}</div>
-          ${avatarHtml(d.id, p.displayName, 'avatar-sm')}
-          <div class="grow">
-            <div class="fw-700 text-sm">${escapeHtml(p.displayName||'Player')}${isMe?' (you)':''}</div>
-            <div class="text-xs text-muted">🎯${p.bingoWins||0} 🔥${p.roastWins||0} 🔢${p.hlWins||0}</div>
+    function applyProfileUI() {
+      if (!state.profile) return;
+      $("header-username").textContent = state.profile.displayName;
+      $("header-avatar").textContent = state.profile.avatarLetter;
+    }
+
+    // Realtime Database Presence
+    function initPresence() {
+      const uid = state.user.uid;
+      const myStatusRef = ref(rtdb, `presence/${uid}`);
+      const connectedRef = ref(rtdb, ".info/connected");
+
+      onValue(connectedRef, (snap) => {
+        if (snap.val() === false) return;
+        onDisconnect(myStatusRef)
+          .set({ state: "offline", lastChanged: rtdbTimestamp() })
+          .then(() => {
+            set(myStatusRef, {
+              state: "online",
+              displayName: state.profile.displayName,
+              lastChanged: rtdbTimestamp()
+            });
+          });
+      });
+
+      onValue(ref(rtdb, "presence"), (snap) => {
+        state.presence = snap.val() || {};
+        renderSquadLists();
+      });
+    }
+
+    // Start Core Real-Time Listeners
+    function startSession() {
+      // Prevent duplicate listeners
+      state.unsubs.global.forEach((u) => u());
+      state.unsubs.global = [];
+
+      initPresence();
+
+      // 1. Group Members
+      state.unsubs.global.push(
+        onSnapshot(collection(db, "groupMembers"), (snap) => {
+          state.members = {};
+          snap.forEach((d) => {
+            state.members[d.id] = d.data();
+          });
+          renderSquadLists();
+
+          // Auto-resume active match if player is currently in one
+          const me = state.members[state.user.uid];
+          if (me?.activeBingoRoomId && !state.activeBingoRoomId) {
+            enterBingoRoom(me.activeBingoRoomId);
+          }
+          if (me?.activeHlRoomId && !state.activeHlRoomId) {
+            enterHlRoom(me.activeHlRoomId);
+          }
+        })
+      );
+
+      // 2. Live Winners / Game History
+      const historyQuery = query(
+        collection(db, "gameHistory"),
+        orderBy("completedAt", "desc"),
+        limit(15)
+      );
+      state.unsubs.global.push(
+        onSnapshot(historyQuery, (snap) => {
+          const matches = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderLiveWinners(matches);
+          renderHistoryLists(matches);
+        })
+      );
+
+      // 3. Group Chat Messages
+      const chatQuery = query(
+        collection(db, "groupMessages"),
+        orderBy("createdAt", "desc"),
+        limit(60)
+      );
+      state.unsubs.global.push(
+        onSnapshot(chatQuery, (snap) => {
+          const msgs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).reverse();
+          renderGroupChat(msgs);
+        })
+      );
+
+      // 4. Leaderboard
+      const lbQuery = query(
+        collection(db, "leaderboard"),
+        orderBy("totalWins", "desc"),
+        limit(30)
+      );
+      state.unsubs.global.push(
+        onSnapshot(lbQuery, (snap) => {
+          const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderLeaderboard(rows);
+        })
+      );
+
+      // 5. Personal Notifications & Invitations
+      const notifQuery = query(
+        collection(db, "notifications"),
+        where("toUid", "==", state.user.uid),
+        orderBy("createdAt", "desc"),
+        limit(25)
+      );
+      state.unsubs.global.push(
+        onSnapshot(notifQuery, (snap) => {
+          const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderNotifications(items);
+        })
+      );
+    }
+
+    // Render Online Squad & Lobby Lists
+    function renderSquadLists() {
+      const allUids = Object.keys(state.members);
+      let onlineCount = 0;
+
+      const sorted = allUids
+        .map((uid) => {
+          const st = getPlayerStatus(uid);
+          if (st !== "offline") onlineCount++;
+          return { ...state.members[uid], uid, computedStatus: st };
+        })
+        .sort((a, b) => {
+          const order = { online: 0, busy: 1, "in-match": 2, offline: 3 };
+          return order[a.computedStatus] - order[b.computedStatus];
+        });
+
+      $("online-count").textContent = onlineCount;
+
+      const homeList = $("home-players-list");
+      if (!sorted.length) {
+        homeList.innerHTML = `<div class="empty-state">No squad members found.</div>`;
+      } else {
+        homeList.innerHTML = sorted
+          .map((p) => {
+            const isMe = p.uid === state.user?.uid;
+            const canInvite = !isMe && p.computedStatus === "online";
+            return `
+              <div class="player-row">
+                <div class="player-info">
+                  <div class="avatar ${isMe ? "" : "pink"}">
+                    ${escapeHTML(p.avatarLetter || "?")}
+                    <span class="avatar-status dot ${p.computedStatus}"></span>
+                  </div>
+                  <div class="player-meta">
+                    <div class="player-name">${escapeHTML(p.displayName)} ${isMe ? "(You)" : ""}</div>
+                    <div class="player-activity">
+                      <span>${p.computedStatus === "offline" ? "Offline" : escapeHTML(p.currentActivity || "Available")}</span>
+                    </div>
+                  </div>
+                </div>
+                ${
+                  canInvite
+                    ? `<div style="display:flex;gap:6px;">
+                        <button class="btn btn-secondary btn-sm" data-invite-uid="${p.uid}" data-game="bingo">Bingo</button>
+                        <button class="btn btn-secondary btn-sm" data-invite-uid="${p.uid}" data-game="higherlower">Hi/Lo</button>
+                       </div>`
+                    : `<span class="pill-status">${p.computedStatus}</span>`
+                }
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      renderBingoLobby();
+      renderHlLobby();
+    }
+
+    // Global Delegation for Invite Buttons
+    document.addEventListener("click", async (e) => {
+      const inviteBtn = e.target.closest("[data-invite-uid]");
+      if (inviteBtn) {
+        const toUid = inviteBtn.dataset.inviteUid;
+        const gameType = inviteBtn.dataset.game;
+        const bingoLines = Number($("bingo-mode-select")?.value || 1);
+        inviteBtn.disabled = true;
+        try {
+          await fnCreateInvitation({ toUid, gameType, bingoTargetLines: bingoLines });
+          showToast(`Invitation sent to ${state.members[toUid]?.displayName || "player"}!`, "success");
+        } catch (err) {
+          showToast(err.message || "Could not send invite.", "error");
+        } finally {
+          inviteBtn.disabled = false;
+        }
+      }
+    });
+
+    // Live Winners & History
+    function renderLiveWinners(matches) {
+      const track = $("live-winners-track");
+      if (!matches.length) {
+        track.innerHTML = `<span class="card-subtitle">No winners yet — start a match!</span>`;
+        return;
+      }
+      track.innerHTML = matches
+        .slice(0, 8)
+        .map((m) => {
+          const isCyan = m.gameType === "roast";
+          const label = m.gameType === "bingo" ? "BINGO" : m.gameType === "roast" ? "ROAST" : "HI/LO";
+          return `
+            <div class="winner-pill">
+              <span class="winner-game-tag ${isCyan ? "cyan" : ""}">${label}</span>
+              <strong>${escapeHTML(m.winnerName || "Tie")}</strong>
+              <span style="color:var(--text-muted);">${formatTime(m.completedAt)}</span>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderHistoryLists(matches) {
+      const html = matches.length
+        ? matches
+            .map(
+              (m) => `
+              <div class="player-row" style="cursor:pointer;" data-match-detail="${m.id}">
+                <div>
+                  <div class="player-name">${escapeHTML(m.gameTitle || m.gameType.toUpperCase())} — Winner: <span style="color:var(--accent-cyan);">${escapeHTML(m.winnerName || "Tie")}</span></div>
+                  <div class="player-activity">${escapeHTML((m.playerNames || []).join(" vs "))} • ${formatTime(m.completedAt)}</div>
+                </div>
+                <span class="pill-status">Details</span>
+              </div>
+            `
+            )
+            .join("")
+        : `<div class="empty-state">No completed matches yet.</div>`;
+
+      $("home-recent-matches").innerHTML = html;
+      $("full-history-list").innerHTML = html;
+
+      document.querySelectorAll("[data-match-detail]").forEach((row) => {
+        row.onclick = () => {
+          const m = matches.find((x) => x.id === row.dataset.matchDetail);
+          if (!m) return;
+          $("detail-modal-title").textContent = `${m.gameTitle || m.gameType.toUpperCase()} Result`;
+          $("detail-modal-body").innerHTML = `
+            <div class="player-row"><span>Winner</span><strong style="color:var(--accent-cyan);">${escapeHTML(m.winnerName || "Tie")}</strong></div>
+            <div class="player-row"><span>Players</span><strong>${escapeHTML((m.playerNames || []).join(", "))}</strong></div>
+            <div class="player-row"><span>Summary</span><strong>${escapeHTML(m.summary || "Completed match")}</strong></div>
+            <div class="player-row"><span>Completed</span><strong>${formatTime(m.completedAt)}</strong></div>
+          `;
+          $("modal-match-detail").classList.add("open");
+        };
+      });
+    }
+
+    $("btn-close-detail").addEventListener("click", () => $("modal-match-detail").classList.remove("open"));
+
+    // Group Chat
+    function renderGroupChat(messages) {
+      const box = $("chat-messages");
+      if (!messages.length) {
+        box.innerHTML = `<div class="empty-state">No messages yet. Say hello to the squad!</div>`;
+        return;
+      }
+
+      box.innerHTML = messages
+        .map((msg) => {
+          const isSelf = msg.uid === state.user?.uid;
+          return `
+            <div class="chat-msg ${isSelf ? "self" : ""}">
+              <div class="avatar ${isSelf ? "" : "pink"}">${escapeHTML((msg.displayName || "?")[0])}</div>
+              <div class="chat-msg-body">
+                <div class="chat-msg-meta">
+                  <span class="chat-msg-author">${escapeHTML(msg.displayName || "Member")}</span>
+                  <div>
+                    <span class="chat-msg-time">${formatTime(msg.createdAt)}</span>
+                    ${!isSelf ? `<button type="button" class="report-link" data-report-msg="${msg.id}">Report</button>` : ""}
+                  </div>
+                </div>
+                <div class="chat-msg-text">${escapeHTML(msg.text)}</div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      box.scrollTop = box.scrollHeight;
+
+      box.querySelectorAll("[data-report-msg]").forEach((btn) => {
+        btn.onclick = async () => {
+          if (!confirm("Report this message to group moderators?")) return;
+          try {
+            await fnReportMessage({ messageId: btn.dataset.reportMsg, collectionName: "groupMessages" });
+            showToast("Message reported.", "success");
+          } catch (err) {
+            showToast(err.message, "error");
+          }
+        };
+      });
+    }
+
+    $("chat-emoji-bar").addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-emoji]");
+      if (!chip) return;
+      const input = $("chat-input");
+      input.value = (input.value + " " + chip.dataset.emoji).trim();
+      input.focus();
+    });
+
+    $("chat-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = $("chat-input");
+      const text = input.value.trim();
+      if (!text || text.length > 280) return;
+
+      const now = Date.now();
+      if (now - state.lastChatSentAt < 1200) {
+        showToast("Slow down — 1 message per second.", "error");
+        return;
+      }
+
+      state.lastChatSentAt = now;
+      input.value = "";
+
+      try {
+        await addDoc(collection(db, "groupMessages"), {
+          uid: state.user.uid,
+          displayName: state.profile.displayName,
+          text,
+          createdAt: serverTimestamp()
+        });
+      } catch (err) {
+        showToast("Failed to send message: " + err.message, "error");
+      }
+    });
+
+    // Leaderboard
+    function renderLeaderboard(rows) {
+      const tbody = $("leaderboard-tbody");
+      const preview = $("home-leaderboard-preview");
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="empty-state">Play a match to claim #1!</td></tr>`;
+        preview.innerHTML = `<div class="empty-state">No rankings yet.</div>`;
+        return;
+      }
+
+      tbody.innerHTML = rows
+        .map((r, idx) => {
+          const played = r.gamesPlayed || 0;
+          const wins = r.totalWins || 0;
+          const rate = played > 0 ? Math.round((wins / played) * 100) : 0;
+          const badge = wins >= 10 ? "Arena Legend" : wins >= 5 ? "Hot Streak" : wins >= 1 ? "Contender" : "Rookie";
+          return `
+            <tr>
+              <td class="mono"><strong>#${idx + 1}</strong></td>
+              <td><strong>${escapeHTML(r.displayName || "Player")}</strong></td>
+              <td class="mono" style="color:var(--accent-cyan);"><strong>${wins}</strong></td>
+              <td class="mono">${r.bingoWins || 0}</td>
+              <td class="mono">${r.roastWins || 0}</td>
+              <td class="mono">${r.higherLowerWins || 0}</td>
+              <td class="mono">${played}</td>
+              <td class="mono">${rate}%</td>
+              <td><span class="game-card-badge badge-pink">${badge}</span></td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      preview.innerHTML = rows
+        .slice(0, 4)
+        .map(
+          (r, idx) => `
+          <div class="player-row" style="margin-bottom:8px;">
+            <div class="player-info">
+              <span class="mono" style="font-weight:800;color:var(--accent-cyan);width:24px;">#${idx + 1}</span>
+              <strong>${escapeHTML(r.displayName || "Player")}</strong>
+            </div>
+            <span class="mono" style="font-size:12.5px;">${r.totalWins || 0} W</span>
           </div>
-          <div class="leader-stats"><div><b class="text-pink">${wins}</b> wins</div><div>${rate}%</div></div>
-        </div>`;
-      }).join('');
+        `
+        )
+        .join("");
     }
-  );
-  trackUnsub(unsub);
-}
 
-async function renderHistory() {
-  const el = $('#history-list');
-  el.innerHTML = `<div class="loading-state"><div class="spinner"></div></div>`;
-  const unsub = onSnapshot(
-    query(collection(db, 'gameHistory'), orderBy('createdAt','desc'), limit(50)),
-    (snap) => {
-      if (snap.empty) { el.innerHTML = `<div class="empty-state"><div class="icon">📜</div><div class="msg">No games played yet</div></div>`; return; }
-      el.innerHTML = snap.docs.map(d => {
-        const g = d.data();
-        const icon = { bingo:'🎯', roast:'🔥', hl:'🔢' }[g.gameType]||'🎮';
-        return `<div class="history-row" data-history-id="${d.id}">
-          <div class="history-icon">${icon}</div>
-          <div class="grow"><div class="fw-700 text-sm">${escapeHtml((g.gameType||'').toUpperCase())}</div><div class="text-xs text-muted">${escapeHtml((g.players||[]).join(' vs '))}</div></div>
-          <div style="text-align:right"><div class="text-sm fw-700 text-pink">${escapeHtml(g.winnerName||'—')}</div><div class="text-xs text-muted">${formatTime(g.createdAt)}</div></div>
-        </div>`;
-      }).join('');
-      el.querySelectorAll('[data-history-id]').forEach(row => row.addEventListener('click', () => showHistoryDetail(row.dataset.historyId)));
+    // Notifications & Invitations
+    function renderNotifications(items) {
+      const unread = items.filter((n) => !n.read && n.status !== "resolved").length;
+      const badge = $("notif-badge");
+      badge.style.display = unread > 0 ? "flex" : "none";
+      badge.textContent = unread;
+
+      const list = $("notifications-list");
+      if (!items.length) {
+        list.innerHTML = `<div class="empty-state">You're all caught up.</div>`;
+        return;
+      }
+
+      list.innerHTML = items
+        .map((n) => {
+          const isInvite = n.type === "invitation" && n.status === "pending";
+          return `
+            <div class="player-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+              <div style="display:flex;justify-content:space-between;gap:8px;">
+                <strong style="font-size:13px;">${escapeHTML(n.title)}</strong>
+                <span class="chat-msg-time">${formatTime(n.createdAt)}</span>
+              </div>
+              <p class="card-subtitle">${escapeHTML(n.body)}</p>
+              ${
+                isInvite
+                  ? `<div style="display:flex;gap:8px;">
+                      <button class="btn btn-cyan btn-sm" data-invite-resp="accept" data-inv-id="${n.invitationId}" data-notif-id="${n.id}">Accept</button>
+                      <button class="btn btn-secondary btn-sm" data-invite-resp="decline" data-inv-id="${n.invitationId}" data-notif-id="${n.id}">Decline</button>
+                     </div>`
+                  : ""
+              }
+            </div>
+          `;
+        })
+        .join("");
+
+      list.querySelectorAll("[data-invite-resp]").forEach((btn) => {
+        btn.onclick = async () => {
+          btn.disabled = true;
+          try {
+            const res = await fnRespondInvitation({
+              invitationId: btn.dataset.invId,
+              notificationId: btn.dataset.notifId,
+              action: btn.dataset.inviteResp
+            });
+            $("modal-notifications").classList.remove("open");
+            if (res.data?.roomId) {
+              if (res.data.gameType === "bingo") {
+                switchView("bingo");
+                enterBingoRoom(res.data.roomId);
+              } else if (res.data.gameType === "higherlower") {
+                switchView("higherlower");
+                enterHlRoom(res.data.roomId);
+              }
+            }
+          } catch (err) {
+            showToast(err.message || "Action failed", "error");
+          }
+        };
+      });
     }
-  );
-  trackUnsub(unsub);
-}
 
-async function showHistoryDetail(id) {
-  const d = await getDoc(doc(db, 'gameHistory', id));
-  if (!d.exists()) return;
-  const g = d.data();
-  openModal(`
-    <h2>${escapeHtml((g.gameType||'').toUpperCase())} Match</h2>
-    <p class="modal-sub">${formatTime(g.createdAt)}</p>
-    <div class="card">
-      <div class="text-sm"><b>Players:</b> ${escapeHtml((g.players||[]).join(', '))}</div>
-      <div class="text-sm mt-2"><b>Winner:</b> ${escapeHtml(g.winnerName||'—')}</div>
-      ${g.mode?`<div class="text-sm mt-2"><b>Mode:</b> ${escapeHtml(g.mode)}</div>`:''}
-    </div>
-    <div class="modal-actions"><button class="btn btn-secondary" data-close>Close</button></div>`);
-}
+    $("btn-notifications").addEventListener("click", () => $("modal-notifications").classList.add("open"));
+    $("btn-close-notifs").addEventListener("click", () => $("modal-notifications").classList.remove("open"));
 
-/* ============================================================
-   NET STATUS
-   ============================================================ */
-function setupNetStatus() {
-  const banner = $('#offline-banner');
-  const update = () => banner.classList.toggle('show', !navigator.onLine);
-  window.addEventListener('online', update);
-  window.addEventListener('offline', update);
-  update();
-}
+    // =========================================================
+    // GAME 1: BINGO 1 VS 1 MULTIPLAYER
+    // =========================================================
+    function renderBingoLobby() {
+      const container = $("bingo-lobby-players");
+      const others = Object.entries(state.members)
+        .filter(([uid]) => uid !== state.user?.uid)
+        .map(([uid, data]) => ({ ...data, uid, st: getPlayerStatus(uid) }));
 
-window.addEventListener('beforeunload', () => {
-  clearListeners();
-  if (state.presenceRef) rset(state.presenceRef, { state: 'offline', lastChanged: rserverTimestamp() }).catch(()=>{});
-});
+      if (!others.length) {
+        container.innerHTML = `<div class="empty-state">Waiting for other squad members to join.</div>`;
+        return;
+      }
 
-/* ---------------- Kick off ---------------- */
-attemptAnonymousSignIn();
-</script>
+      container.innerHTML = others
+        .map(
+          (p) => `
+          <div class="player-row">
+            <div class="player-info">
+              <div class="avatar pink">${escapeHTML(p.avatarLetter || "?")}</div>
+              <div>
+                <div class="player-name">${escapeHTML(p.displayName)}</div>
+                <div class="player-activity"><span class="dot ${p.st}"></span> ${p.st}</div>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" data-invite-uid="${p.uid}" data-game="bingo" ${p.st !== "online" ? "disabled" : ""}>
+              Invite to Bingo
+            </button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function enterBingoRoom(roomId) {
+      if (state.unsubs.bingoRoom) state.unsubs.bingoRoom();
+      if (state.unsubs.bingoPrivate) state.unsubs.bingoPrivate();
+
+      state.activeBingoRoomId = roomId;
+      $("bingo-lobby-container").style.display = "none";
+      $("bingo-match-container").style.display = "block";
+
+      let roomData = null;
+      let myBoard = [];
+
+      const renderBoard = () => {
+        if (!roomData || !myBoard.length) return;
+        const myUid = state.user.uid;
+        const oppUid = roomData.players.find((u) => u !== myUid);
+        const targetLines = roomData.targetLines || 1;
+        const calledSet = new Set(roomData.calledNumbers || []);
+        const isMyTurn = roomData.status === "active" && roomData.turnUid === myUid;
+
+        $("bingo-match-mode-badge").textContent = `${targetLines} LINE${targetLines > 1 ? "S" : ""} TO WIN`;
+        $("bingo-versus-title").textContent = `${state.members[myUid]?.displayName || "You"} vs ${state.members[oppUid]?.displayName || "Opponent"}`;
+        $("bingo-opp-name").textContent = state.members[oppUid]?.displayName || "Opponent";
+        $("bingo-my-lines").textContent = `${roomData.linesCompleted?.[myUid] || 0} / ${targetLines} Lines`;
+        $("bingo-opp-lines").textContent = `${roomData.linesCompleted?.[oppUid] || 0} / ${targetLines} Lines`;
+
+        const turnBanner = $("bingo-turn-banner");
+        if (roomData.status === "completed") {
+          turnBanner.textContent = "MATCH FINISHED";
+          turnBanner.style.color = "var(--accent-cyan)";
+        } else {
+          turnBanner.textContent = isMyTurn ? "YOUR TURN — Pick a Number" : "OPPONENT'S TURN";
+          turnBanner.style.color = isMyTurn ? "var(--accent-cyan)" : "var(--text-secondary)";
+        }
+
+        const gridEl = $("bingo-my-grid");
+        gridEl.innerHTML = myBoard
+          .map((num) => {
+            const marked = calledSet.has(num);
+            return `
+              <button type="button" class="bingo-cell ${marked ? "marked" : ""}" data-bingo-num="${num}" ${!isMyTurn || marked ? "disabled" : ""}>
+                ${num}
+              </button>
+            `;
+          })
+          .join("");
+
+        gridEl.querySelectorAll("[data-bingo-num]").forEach((btn) => {
+          btn.onclick = async () => {
+            const num = Number(btn.dataset.bingoNum);
+            btn.disabled = true;
+            try {
+              await fnBingoCallNumber({ roomId, number: num });
+            } catch (err) {
+              showToast(err.message || "Invalid move", "error");
+            }
+          };
+        });
+
+        const called = roomData.calledNumbers || [];
+        $("bingo-called-count").textContent = called.length;
+        $("bingo-called-list").innerHTML = called
+          .map((n, i) => `<span class="called-pill ${i === called.length - 1 ? "latest" : ""}">${n}</span>`)
+          .join("");
+
+        if (roomData.status === "completed") {
+          $("bingo-gameover-card").style.display = "block";
+          const won = roomData.winnerUid === myUid;
+          $("bingo-winner-text").textContent = won
+            ? "Victory! You completed your lines first."
+            : `${state.members[roomData.winnerUid]?.displayName || "Opponent"} won the round!`;
+        } else {
+          $("bingo-gameover-card").style.display = "none";
+        }
+      };
+
+      state.unsubs.bingoRoom = onSnapshot(doc(db, "bingoRooms", roomId), (snap) => {
+        if (!snap.exists()) return;
+        roomData = snap.data();
+        if (roomData.rematchRoomId && roomData.rematchRoomId !== roomId) {
+          enterBingoRoom(roomData.rematchRoomId);
+          return;
+        }
+        renderBoard();
+      });
+
+      state.unsubs.bingoPrivate = onSnapshot(
+        doc(db, "bingoRooms", roomId, "privateBoards", state.user.uid),
+        (snap) => {
+          if (snap.exists()) {
+            myBoard = snap.data().grid || [];
+            renderBoard();
+          }
+        }
+      );
+    }
+
+    $("btn-bingo-rematch").addEventListener("click", async () => {
+      if (!state.activeBingoRoomId) return;
+      try {
+        await fnBingoRequestRematch({ roomId: state.activeBingoRoomId });
+        showToast("Rematch created!", "success");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    });
+
+    function exitBingoUI() {
+      if (state.unsubs.bingoRoom) state.unsubs.bingoRoom();
+      if (state.unsubs.bingoPrivate) state.unsubs.bingoPrivate();
+      state.activeBingoRoomId = null;
+      $("bingo-match-container").style.display = "none";
+      $("bingo-lobby-container").style.display = "block";
+    }
+
+    $("btn-bingo-leave").addEventListener("click", exitBingoUI);
+    $("btn-bingo-back-lobby").addEventListener("click", exitBingoUI);
+
+    // =========================================================
+    // GAME 2: ROAST BATTLE (GROUP GAME)
+    // =========================================================
+    function cleanupRoastListeners() {
+      if (state.unsubs.roastRoom) state.unsubs.roastRoom();
+      if (state.unsubs.roastMessages) state.unsubs.roastMessages();
+      if (state.unsubs.roastComments) state.unsubs.roastComments();
+      if (state.roastTimerInterval) clearInterval(state.roastTimerInterval);
+    }
+
+    function initRoastRoomListener() {
+      cleanupRoastListeners();
+      const roomRef = doc(db, "roastRooms", "mainArena");
+
+      state.unsubs.roastRoom = onSnapshot(roomRef, (snap) => {
+        const room = snap.exists() ? snap.data() : { status: "waiting", readyUids: [] };
+        renderRoastRoom(room);
+      });
+
+      const msgsQ = query(
+        collection(db, "roastRooms", "mainArena", "messages"),
+        orderBy("createdAt", "asc"),
+        limit(100)
+      );
+      state.unsubs.roastMessages = onSnapshot(msgsQ, (snap) => {
+        renderRoastMessages(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
+      });
+
+      const commQ = query(
+        collection(db, "roastRooms", "mainArena", "comments"),
+        orderBy("createdAt", "desc"),
+        limit(40)
+      );
+      state.unsubs.roastComments = onSnapshot(commQ, (snap) => {
+        const list = $("roast-comments-list");
+        const items = snap.docs.map((d) => d.data());
+        list.innerHTML = items.length
+          ? items
+              .map(
+                (c) => `
+                <div class="player-row" style="padding:7px 10px;">
+                  <span style="font-size:12.5px;"><strong>${escapeHTML(c.displayName)}:</strong> ${escapeHTML(c.text)}</span>
+                  <span class="chat-msg-time">${formatTime(c.createdAt)}</span>
+                </div>
+              `
+              )
+              .join("")
+          : `<div class="card-subtitle">No crowd comments yet.</div>`;
+      });
+    }
+
+    let currentRoastRoom = null;
+
+    function renderRoastRoom(room) {
+      currentRoastRoom = room;
+      const myUid = state.user.uid;
+      const readyUids = room.readyUids || [];
+      const isReady = readyUids.includes(myUid);
+
+      if (room.status === "waiting") {
+        $("roast-waiting-card").style.display = "block";
+        $("roast-stage-card").style.display = "none";
+        $("btn-roast-ready").textContent = isReady ? "Ready ✓ (Click to Cancel)" : "Click Ready";
+        $("btn-roast-ready").className = isReady ? "btn btn-cyan" : "btn btn-primary";
+
+        $("roast-ready-list").innerHTML = readyUids.length
+          ? readyUids
+              .map(
+                (uid) => `
+                <div class="player-row">
+                  <div class="player-info">
+                    <div class="avatar">${escapeHTML(state.members[uid]?.avatarLetter || "?")}</div>
+                    <strong>${escapeHTML(state.members[uid]?.displayName || "Player")}</strong>
+                  </div>
+                  <span class="game-card-badge badge-cyan">READY</span>
+                </div>
+              `
+              )
+              .join("")
+          : `<div class="empty-state">No one is ready yet. Be the first!</div>`;
+        return;
+      }
+
+      // Battle or Voting Phase
+      $("roast-waiting-card").style.display = "none";
+      $("roast-stage-card").style.display = "block";
+
+      const [c1, c2] = room.contestants || [];
+      const isContestant = c1 === myUid || c2 === myUid;
+
+      $("roast-c1-name").textContent = state.members[c1]?.displayName || "Contestant 1";
+      $("roast-c1-avatar").textContent = state.members[c1]?.avatarLetter || "1";
+      $("roast-c2-name").textContent = state.members[c2]?.displayName || "Contestant 2";
+      $("roast-c2-avatar").textContent = state.members[c2]?.avatarLetter || "2";
+
+      const v1 = Object.values(room.votes || {}).filter((v) => v === c1).length;
+      const v2 = Object.values(room.votes || {}).filter((v) => v === c2).length;
+      $("roast-c1-votes").textContent = `${v1} vote${v1 === 1 ? "" : "s"}`;
+      $("roast-c2-votes").textContent = `${v2} vote${v2 === 1 ? "" : "s"}`;
+
+      $("roast-phase-badge").textContent = room.status === "battle" ? "5-MIN ROAST BATTLE" : "CROWD VOTING";
+      $("roast-composer-form").style.display = room.status === "battle" && isContestant ? "flex" : "none";
+
+      document.querySelectorAll(".roast-vote-btn").forEach((btn) => {
+        const targetUid = room.contestants?.[Number(btn.dataset.slot)];
+        btn.style.display = room.status === "voting" && !isContestant ? "inline-flex" : "none";
+        btn.disabled = Boolean(room.votes?.[myUid]);
+        btn.onclick = async () => {
+          try {
+            await fnRoastCastVote({ targetUid });
+            showToast("Vote locked in!", "success");
+          } catch (err) {
+            showToast(err.message, "error");
+          }
+        };
+      });
+
+      if (state.roastTimerInterval) clearInterval(state.roastTimerInterval);
+      state.roastTimerInterval = setInterval(() => {
+        const endMs = room.phaseEndsAt?.toMillis ? room.phaseEndsAt.toMillis() : 0;
+        const diff = Math.max(0, Math.floor((endMs - Date.now()) / 1000));
+        const mins = String(Math.floor(diff / 60)).padStart(2, "0");
+        const secs = String(diff % 60).padStart(2, "0");
+        $("roast-timer").textContent = `${mins}:${secs}`;
+      }, 500);
+    }
+
+    function renderRoastMessages(messages) {
+      const feed = $("roast-messages-feed");
+      if (!messages.length) {
+        feed.innerHTML = `<div class="empty-state">The mic is hot. Contestants, start roasting!</div>`;
+        return;
+      }
+
+      const emojis = ["😂", "🔥", "💀", "👏", "😭"];
+      const c2 = currentRoastRoom?.contestants?.[1];
+
+      feed.innerHTML = messages
+        .map((m) => {
+          const isRight = m.uid === c2;
+          const reactions = m.reactions || {};
+          return `
+            <div class="roast-bubble ${isRight ? "right" : ""}">
+              <div style="font-size:12px;font-weight:700;margin-bottom:3px;color:${isRight ? "var(--accent-cyan)" : "var(--accent-pink)"};">
+                ${escapeHTML(m.displayName)}
+              </div>
+              <div style="font-size:14px;">${escapeHTML(m.text)}</div>
+              <div class="reaction-bar">
+                ${emojis
+                  .map((em) => {
+                    const users = reactions[em] || [];
+                    const reacted = users.includes(state.user?.uid);
+                    return `<button type="button" class="react-btn ${reacted ? "active" : ""}" data-roast-msg="${m.id}" data-emoji="${em}">${em} ${users.length}</button>`;
+                  })
+                  .join("")}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      feed.scrollTop = feed.scrollHeight;
+
+      feed.querySelectorAll("[data-roast-msg]").forEach((btn) => {
+        btn.onclick = async () => {
+          try {
+            await fnRoastToggleReaction({ messageId: btn.dataset.roastMsg, emoji: btn.dataset.emoji });
+          } catch (err) {
+            showToast(err.message, "error");
+          }
+        };
+      });
+    }
+
+    $("btn-roast-ready").addEventListener("click", async () => {
+      try {
+        await fnRoastToggleReady({});
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    });
+
+    $("roast-composer-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = $("roast-input");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      try {
+        await fnRoastSendMessage({ text });
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    });
+
+    $("roast-comment-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = $("roast-comment-input");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      await addDoc(collection(db, "roastRooms", "mainArena", "comments"), {
+        uid: state.user.uid,
+        displayName: state.profile.displayName,
+        text,
+        createdAt: serverTimestamp()
+      });
+    });
+
+    $("btn-roast-force-advance").addEventListener("click", async () => {
+      try {
+        await fnRoastAdvanceState({});
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    });
+
+    // =========================================================
+    // GAME 3: HIGHER OR LOWER (1 VS 1)
+    // =========================================================
+    function renderHlLobby() {
+      const container = $("hl-lobby-players");
+      const others = Object.entries(state.members)
+        .filter(([uid]) => uid !== state.user?.uid)
+        .map(([uid, data]) => ({ ...data, uid, st: getPlayerStatus(uid) }));
+
+      if (!others.length) {
+        container.innerHTML = `<div class="empty-state">Waiting for other squad members to come online.</div>`;
+        return;
+      }
+
+      container.innerHTML = others
+        .map(
+          (p) => `
+          <div class="player-row">
+            <div class="player-info">
+              <div class="avatar">${escapeHTML(p.avatarLetter || "?")}</div>
+              <div>
+                <div class="player-name">${escapeHTML(p.displayName)}</div>
+                <div class="player-activity"><span class="dot ${p.st}"></span> ${p.st}</div>
+              </div>
+            </div>
+            <button class="btn btn-cyan btn-sm" data-invite-uid="${p.uid}" data-game="higherlower" ${p.st !== "online" ? "disabled" : ""}>
+              Challenge
+            </button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function enterHlRoom(roomId) {
+      if (state.unsubs.hlRoom) state.unsubs.hlRoom();
+      state.activeHlRoomId = roomId;
+      $("hl-lobby-container").style.display = "none";
+      $("hl-match-container").style.display = "block";
+
+      state.unsubs.hlRoom = onSnapshot(doc(db, "higherLowerRooms", roomId), (snap) => {
+        if (!snap.exists()) return;
+        const room = snap.data();
+        if (room.rematchRoomId && room.rematchRoomId !== roomId) {
+          enterHlRoom(room.rematchRoomId);
+          return;
+        }
+
+        const myUid = state.user.uid;
+        const oppUid = room.players.find((u) => u !== myUid);
+        const myLocked = Boolean(room.secretsLocked?.[myUid]);
+        const oppLocked = Boolean(room.secretsLocked?.[oppUid]);
+
+        $("hl-versus-title").textContent = `${state.members[myUid]?.displayName || "You"} vs ${state.members[oppUid]?.displayName || "Opponent"}`;
+
+        if (room.status === "setup") {
+          $("hl-phase-label").textContent = "SECRET SETUP";
+          $("hl-setup-box").style.display = "block";
+          $("hl-play-box").style.display = "none";
+          $("hl-gameover-box").style.display = "none";
+
+          $("hl-secret-input").disabled = myLocked;
+          $("hl-lock-btn").disabled = myLocked;
+          $("hl-lock-status").textContent = myLocked
+            ? oppLocked
+              ? "Both locked! Starting..."
+              : "Your secret is locked. Waiting for opponent..."
+            : "Pick a number from 1 to 100.";
+          return;
+        }
+
+        $("hl-setup-box").style.display = "none";
+        $("hl-play-box").style.display = "block";
+
+        const isMyTurn = room.status === "active" && room.turnUid === myUid;
+        $("hl-phase-label").textContent = room.status === "completed" ? "COMPLETED" : "GUESSING DUEL";
+        $("hl-turn-indicator").textContent = isMyTurn ? "YOUR TURN TO GUESS" : "OPPONENT IS GUESSING";
+        $("hl-guess-input").disabled = !isMyTurn;
+        $("hl-guess-btn").disabled = !isMyTurn;
+
+        const guesses = room.guesses || [];
+        $("hl-guess-history").innerHTML = guesses.length
+          ? guesses
+              .slice()
+              .reverse()
+              .map(
+                (g) => `
+                <div class="guess-row">
+                  <span><strong>${escapeHTML(state.members[g.guesserUid]?.displayName || "Player")}</strong> guessed <span class="mono">${g.guess}</span></span>
+                  <span class="game-card-badge ${g.result === "CORRECT" ? "badge-cyan" : "badge-pink"}">${g.result}</span>
+                </div>
+              `
+              )
+              .join("")
+          : `<div class="empty-state">No guesses made yet.</div>`;
+
+        if (room.status === "completed") {
+          $("hl-gameover-box").style.display = "block";
+          const won = room.winnerUid === myUid;
+          $("hl-winner-heading").textContent = won ? "You guessed it! Victory!" : `${state.members[room.winnerUid]?.displayName || "Opponent"} won!`;
+          $("hl-revealed-secrets").textContent = `Revealed secrets — ${state.members[myUid]?.displayName}: ${room.revealedSecrets?.[myUid]} | ${state.members[oppUid]?.displayName}: ${room.revealedSecrets?.[oppUid]}`;
+        } else {
+          $("hl-gameover-box").style.display = "none";
+        }
+      });
+    }
+
+    $("hl-secret-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const val = Number($("hl-secret-input").value);
+      if (!Number.isInteger(val) || val < 1 || val > 100) {
+        showToast("Enter an integer between 1 and 100.", "error");
+        return;
+      }
+      try {
+        await fnHlSubmitSecret({ roomId: state.activeHlRoomId, secretNumber: val });
+        $("hl-secret-input").value = "";
+        showToast("Secret locked securely!", "success");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    });
+
+    $("hl-guess-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const guess = Number($("hl-guess-input").value);
+      if (!Number.isInteger(guess) || guess < 1 || guess > 100) {
+        showToast("Guess must be between 1 and 100.", "error");
+        return;
+      }
+      $("hl-guess-input").value = "";
+      try {
+        await fnHlSubmitGuess({ roomId: state.activeHlRoomId, guess });
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    });
+
+    $("btn-hl-rematch").addEventListener("click", async () => {
+      try {
+        await fnHlRequestRematch({ roomId: state.activeHlRoomId });
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    });
+
+    function exitHlUI() {
+      if (state.unsubs.hlRoom) state.unsubs.hlRoom();
+      state.activeHlRoomId = null;
+      $("hl-match-container").style.display = "none";
+      $("hl-lobby-container").style.display = "block";
+    }
+
+    $("btn-hl-leave").addEventListener("click", exitHlUI);
+    $("btn-hl-back-lobby").addEventListener("click", exitHlUI);
+  </script>
 </body>
+</html>
